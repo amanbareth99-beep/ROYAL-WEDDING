@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .template-card{cursor:pointer}
+    .template-card:focus-visible{outline:3px solid #b88d55;outline-offset:5px}
+  </style>
 </head>
 <body>
   <div class="announcement" data-i18n="announcement">A beautiful beginning deserves a beautiful invitation</div>
@@ -163,6 +167,7 @@
       <button class="button" id="modalContinue" data-i18n="continueDesign">Continue with this design</button>
     </div>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="language.js"></script>
   <script src="app.js"></script>
 </body>
