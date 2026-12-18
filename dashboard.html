@@ -1,10 +1,113 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#260d17"><title>My Dashboard | Royal Wedding</title><link rel="stylesheet" href="styles.css"><style>
-body{min-height:100vh;background:radial-gradient(ellipse at 70% 10%,#54283b,#210b14 70%);display:grid;place-items:center;padding:20px}.dash{width:min(100%,620px);background:#fffaf3;border-radius:22px;padding:clamp(25px,6vw,48px);box-shadow:0 30px 90px #0008;text-align:center}.dash h1{font:600 42px Georgia;color:#351b25}.dash p{color:#786a6d;line-height:1.7}.dash button{border:0;padding:14px 22px;background:#c9a66b;color:#26151a;font-weight:700;cursor:pointer;border-radius:8px}.status{font-size:12px;margin-top:15px}
-</style></head><body><main class="dash"><div class="brand-mark" style="margin:auto">RW</div><h1 id="heading">Welcome to Royal Wedding</h1><p id="emailText">Loading your account…</p><p id="coming">Your invitation dashboard will be available here in the next step.</p><button id="logout">Log out</button><div class="status" id="status"></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="language.js"></script><script>
-const client=window.supabase.createClient("https://yyeghzkmpznsifxgscvv.supabase.co","sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--");
-(async()=>{const {data,error}=await client.auth.getUser();if(error||!data.user){location.href="auth.html";return;}document.getElementById("emailText").textContent=data.user.email;})();
-document.getElementById("logout").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error){document.getElementById("status").textContent=error.message;return;}location.href="auth.html";});
-const lang=()=>{const hi=localStorage.getItem("royalWeddingLanguage")==="hi";document.getElementById("heading").textContent=hi?"Royal Wedding में आपका स्वागत है":"Welcome to Royal Wedding";document.getElementById("coming").textContent=hi?"आपका Invitation Dashboard अगले चरण में तैयार होगा।":"Your invitation dashboard will be available here in the next step.";document.getElementById("logout").textContent=hi?"लॉग आउट":"Log out";};lang();window.addEventListener("rw-language-change",lang);
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf6ed">
+<title>My Account | Royal Wedding</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--wine:#351b25;--gold:#b88d55;--cream:#fbf6ed;--muted:#88777a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f8f1e7,#eee2d3);font-family:Arial,sans-serif;color:var(--wine)}
+.topbar{height:76px;background:#fffaf4;border-bottom:1px solid #e9dece;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,64px);box-shadow:0 5px 22px #3a20250a}
+.brand{font:600 22px Georgia,serif;letter-spacing:.12em;color:var(--wine)}
+.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.32em;color:#96764d;margin-top:4px}
+.actions{display:flex;align-items:center;gap:12px}
+.lang button,.logout{border:1px solid #e2d4c2;background:#fffaf4;color:#5a3a3d;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}
+.lang button.active{background:#efe3d1;border-color:#c6a36e}
+.logout{background:#fff;border-color:#e8d9d4;color:#86504e}
+main{width:min(100% - 32px,1000px);margin:42px auto}
+.welcome{background:linear-gradient(125deg,#492335,#260d17);color:#fff7ec;border-radius:22px;padding:clamp(26px,5vw,48px);box-shadow:0 20px 50px #351b2524;position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d7bd8755;border-radius:50%;right:-95px;top:-125px;box-shadow:0 0 0 22px #d7bd870d,0 0 0 48px #d7bd8708}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#dfc18c;font-weight:700}
+h1{font:500 clamp(34px,6vw,48px)/1.05 Georgia,serif;margin:14px 0}
+.welcome p{color:#e7d8d0;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.panel{margin-top:24px;background:#fffaf4;border:1px solid #eadfce;border-radius:18px;padding:clamp(22px,4vw,34px);box-shadow:0 12px 35px #351b250b}
+.panel h2{font:500 30px Georgia,serif;margin:0 0 8px}
+.panel p{color:var(--muted);font-size:14px;line-height:1.7}
+.empty{margin-top:20px;padding:28px 20px;text-align:center;border:1px dashed #d8c7ae;border-radius:14px;background:#fcf8f1}
+.empty .symbol{font-size:30px;color:#b28a54}
+.primary{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:9px;background:linear-gradient(135deg,#d9bc85,#b78b50);color:#2c1820;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.08em}
+.small{font-size:12px!important;color:#9b8985!important}
+@media(max-width:520px){.topbar{height:auto;min-height:70px;padding:12px 14px}.brand{font-size:18px}.actions{gap:6px}.lang button,.logout{padding:9px 10px;font-size:11px}main{margin:22px auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">ROYAL<small>WEDDING</small></div>
+  <div class="actions">
+    <div class="lang" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="hi">हिंदी</button>
+    </div>
+    <button type="button" class="logout" id="logout">Log out</button>
+  </div>
+</header>
+<main>
+  <section class="welcome">
+    <div class="eyebrow" id="eyebrow">YOUR ACCOUNT</div>
+    <h1 id="heading">Welcome to Royal Wedding</h1>
+    <p id="emailText">Loading your account…</p>
+  </section>
+  <section class="panel">
+    <h2 id="myInvitations">My Invitations</h2>
+    <p id="intro">Your wedding invitations will appear here.</p>
+    <div class="empty">
+      <div class="symbol">✦</div>
+      <h3 id="emptyTitle">Your first invitation starts here</h3>
+      <p id="emptyText">The invitation creator is the next step. You can explore the available designs in the meantime.</p>
+      <a class="primary" id="browse" href="index.html#designs">EXPLORE DESIGNS</a>
+    </div>
+  </section>
+  <p class="small" id="accountNote">Your account is signed in securely.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="language.js"></script>
+<script>
+const client=window.supabase.createClient(
+  "https://yyeghzkmpznsifxgscvv.supabase.co",
+  "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--"
+);
+const copy={
+ en:{
+  eyebrow:"YOUR ACCOUNT",heading:"Welcome to Royal Wedding",loading:"Loading your account…",
+  myInvitations:"My Invitations",intro:"Your wedding invitations will appear here.",
+  emptyTitle:"Your first invitation starts here",
+  emptyText:"The invitation creator is the next step. You can explore the available designs in the meantime.",
+  browse:"EXPLORE DESIGNS",logout:"Log out",note:"Your account is signed in securely."
+ },
+ hi:{
+  eyebrow:"आपका अकाउंट",heading:"रॉयल वेडिंग में आपका स्वागत है",loading:"आपका अकाउंट खुल रहा है…",
+  myInvitations:"मेरे निमंत्रण",intro:"आपके शादी के निमंत्रण यहाँ दिखाई देंगे।",
+  emptyTitle:"आपका पहला निमंत्रण यहाँ से शुरू होगा",
+  emptyText:"निमंत्रण बनाने की सुविधा अगला चरण है। तब तक आप उपलब्ध डिज़ाइन देख सकते हैं।",
+  browse:"डिज़ाइन देखें",logout:"लॉग आउट",note:"आपका अकाउंट सुरक्षित रूप से लॉग इन है।"
+ }
+};
+function applyLanguage(){
+ const lang=window.RWLanguage?.get?.() || localStorage.getItem("royalWeddingLanguage") || "en";
+ const t=copy[lang]||copy.en;
+ for(const id of ["eyebrow","heading","myInvitations","intro","emptyTitle","emptyText","logout","accountNote"])
+   document.getElementById(id).textContent=t[id==="accountNote"?"note":id];
+ document.getElementById("browse").textContent=t.browse;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+ document.documentElement.lang=lang;
+}
+(async()=>{
+ const {data,error}=await client.auth.getSession();
+ if(error || !data.session){ location.replace("auth.html"); return; }
+ document.getElementById("emailText").textContent=data.session.user.email || "";
+ applyLanguage();
+})();
+document.getElementById("logout").addEventListener("click",async()=>{
+ const button=document.getElementById("logout");
+ button.disabled=true;
+ const {error}=await client.auth.signOut();
+ if(error){button.disabled=false;alert(error.message);return;}
+ location.replace("auth.html");
+});
+window.addEventListener("rw-language-change",applyLanguage);
+</script>
+</body>
+</html>
