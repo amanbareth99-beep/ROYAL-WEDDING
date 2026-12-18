@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#260d17">
+<meta name="theme-color" content="#260d17">\n<meta name="description" content="Royal Wedding — elegant digital wedding invitations.">
 <title>Login / Create Account | Royal Wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,11 +48,11 @@ body:before,body:after{content:"";position:fixed;border:1px solid #d5b77c35;bord
     <div class="tabs"><button type="button" id="loginTab" class="active" data-i18n="login">Log in</button><button type="button" id="signupTab" data-i18n="signup">Create account</button></div>
     <form id="authForm">
       <div class="name-fields" id="nameFields" hidden>
-        <div class="field"><label for="firstName" data-i18n="firstName">First name</label><input id="firstName" autocomplete="given-name" placeholder="First name"></div>
-        <div class="field"><label for="lastName" data-i18n="lastName">Last name</label><input id="lastName" autocomplete="family-name" placeholder="Last name"></div>
+        <div class="field"><label for="firstName" data-i18n="firstName">First name</label><input id="firstName" autocomplete="given-name" placeholder="First name" data-i18n-placeholder="firstNamePlaceholder"></div>
+        <div class="field"><label for="lastName" data-i18n="lastName">Last name</label><input id="lastName" autocomplete="family-name" placeholder="Last name" data-i18n-placeholder="lastNamePlaceholder"></div>
       </div>
-      <div class="field"><label for="email" data-i18n="emailLabel">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-      <div class="field"><label for="password" data-i18n="passwordLabel">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></div>
+      <div class="field"><label for="email" data-i18n="emailLabel">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com" data-i18n-placeholder="emailPlaceholder"></div>
+      <div class="field"><label for="password" data-i18n="passwordLabel">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters" data-i18n-placeholder="passwordPlaceholder"></div>
       <div class="options" id="loginOptions"><label class="remember"><input type="checkbox"> <span data-i18n="remember">Remember me</span></label><a class="forgot" href="#" id="forgot" data-i18n="forgot">Forgot password?</a></div>
       <button class="submit" id="submitBtn" type="submit" data-i18n="loginButton">Log in securely</button>
       <div class="notice" id="notice" role="status"></div>
@@ -61,20 +61,38 @@ body:before,body:after{content:"";position:fixed;border:1px solid #d5b77c35;bord
     <a class="back" href="index.html"><span>←</span><span data-i18n="backHome">Back to home</span></a>
   </main>
 </div>
+<script src="language.js"></script>
 <script>
-const words={
-en:{sideEyebrow:"A BEAUTIFUL BEGINNING",sideTitle:'Your forever<br>starts with a <em>story.</em>',sideText:"Create a wedding invitation as memorable as the day itself. Your celebration deserves a royal welcome.",sideFoot:"Every Wedding Deserves a Royal Invitation.",language:"Language",welcome:"WELCOME TO ROYAL WEDDING",loginTitle:"Welcome back.",loginSub:"Log in to continue creating your beautiful invitation.",signupTitle:"Begin your story.",signupSub:"Create your account and bring your invitation to life.",login:"Log in",signup:"Create account",firstName:"First name",lastName:"Last name",emailLabel:"Email address",passwordLabel:"Password",remember:"Remember me",forgot:"Forgot password?",loginButton:"Log in securely",signupButton:"Create my account",terms:'By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.',backHome:"Back to home",demo:"This is the visual account screen. Secure account creation and login will be connected after Supabase setup.",forgotDemo:"Password recovery will be enabled when secure account services are connected.",namePlaceholder:"Your name"},
-hi:{sideEyebrow:"एक खूबसूरत शुरुआत",sideTitle:'आपकी नई शुरुआत<br>एक <em>खास कहानी</em> से।',sideText:"अपनी शादी के लिए ऐसा डिजिटल निमंत्रण बनाएँ, जो आपके खास दिन जितना ही यादगार हो।",sideFoot:"हर शादी एक शाही निमंत्रण की हकदार है।",language:"भाषा",welcome:"ROYAL WEDDING में आपका स्वागत है",loginTitle:"वापसी पर स्वागत है।",loginSub:"अपना सुंदर निमंत्रण बनाने के लिए लॉग इन करें।",signupTitle:"अपनी कहानी शुरू करें।",signupSub:"अकाउंट बनाएँ और अपना निमंत्रण तैयार करें।",login:"लॉग इन",signup:"अकाउंट बनाएँ",firstName:"पहला नाम",lastName:"उपनाम",emailLabel:"ईमेल पता",passwordLabel:"पासवर्ड",remember:"मुझे याद रखें",forgot:"पासवर्ड भूल गए?",loginButton:"सुरक्षित लॉग इन",signupButton:"मेरा अकाउंट बनाएँ",terms:'आगे बढ़कर आप हमारी <a href="#">शर्तों</a> और <a href="#">गोपनीयता नीति</a> से सहमत होते हैं।',backHome:"होम पेज पर वापस जाएँ",demo:"यह अभी अकाउंट स्क्रीन का डिजाइन है। सुरक्षित अकाउंट बनाने और लॉग इन की सुविधा Supabase सेटअप के बाद जोड़ी जाएगी।",forgotDemo:"पासवर्ड रिकवरी की सुविधा सुरक्षित अकाउंट सिस्टम जुड़ने के बाद उपलब्ध होगी।",namePlaceholder:"अपना नाम"}
-};
-let language="en",mode="login";
+let mode="login";
 const $=id=>document.getElementById(id);
-function render(){const t=words[language];document.documentElement.lang=language;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});document.querySelectorAll("[data-i18n-html]").forEach(el=>{const k=el.dataset.i18nHtml;if(t[k])el.innerHTML=t[k]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));$("formTitle").textContent=t[mode==="login"?"loginTitle":"signupTitle"];$("formSubtitle").textContent=t[mode==="login"?"loginSub":"signupSub"];$("submitBtn").textContent=t[mode==="login"?"loginButton":"signupButton"];$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("nameFields").hidden=mode!=="signup";$("loginOptions").hidden=mode!=="login";$("password").autocomplete=mode==="login"?"current-password":"new-password";$("firstName").placeholder=t.namePlaceholder;$("notice").classList.remove("show")}
-function setMode(next){mode=next;render()}
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{language=b.dataset.lang;render()}));
-$("loginTab").addEventListener("click",()=>setMode("login"));$("signupTab").addEventListener("click",()=>setMode("signup"));
-$("authForm").addEventListener("submit",e=>{e.preventDefault();if(!$("authForm").reportValidity())return;$("notice").textContent=words[language].demo;$("notice").classList.add("show")});
-$("forgot").addEventListener("click",e=>{e.preventDefault();$("notice").textContent=words[language].forgotDemo;$("notice").classList.add("show")});
-render();
+function renderMode(){
+  const t=window.RWLanguage.t();
+  $("formTitle").textContent=t[mode==="login"?"loginTitle":"signupTitle"];
+  $("formSubtitle").textContent=t[mode==="login"?"loginSub":"signupSub"];
+  $("submitBtn").textContent=t[mode==="login"?"loginButton":"signupButton"];
+  $("loginTab").classList.toggle("active",mode==="login");
+  $("signupTab").classList.toggle("active",mode==="signup");
+  $("nameFields").hidden=mode!=="signup";
+  $("loginOptions").hidden=mode!=="login";
+  $("password").autocomplete=mode==="login"?"current-password":"new-password";
+  $("notice").classList.remove("show");
+}
+function setMode(next){mode=next;renderMode()}
+$("loginTab").addEventListener("click",()=>setMode("login"));
+$("signupTab").addEventListener("click",()=>setMode("signup"));
+$("authForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!$("authForm").reportValidity())return;
+  $("notice").textContent=window.RWLanguage.t().demo;
+  $("notice").classList.add("show");
+});
+$("forgot").addEventListener("click",e=>{
+  e.preventDefault();
+  $("notice").textContent=window.RWLanguage.t().forgotDemo;
+  $("notice").classList.add("show");
+});
+window.addEventListener("rw-language-change",renderMode);
+renderMode();
 </script>
 </body>
 </html>
