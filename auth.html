@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#260d17">\n<meta name="description" content="Royal Wedding — elegant digital wedding invitations.">
+<meta name="theme-color" content="#260d17">
+<meta name="description" content="Royal Wedding — elegant digital wedding invitations.">
 <title>Login / Create Account | Royal Wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,36 +63,81 @@ body:before,body:after{content:"";position:fixed;border:1px solid #d5b77c35;bord
   </main>
 </div>
 <script src="language.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let mode="login";
-const $=id=>document.getElementById(id);
+const SUPABASE_URL = "https://yyeghzkmpznsifxgscvv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--";
+const rwSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let mode = new URLSearchParams(location.search).get("mode") === "reset" ? "reset" : "login";
+const $ = id => document.getElementById(id);
+function showNotice(message, error=false) {
+  $("notice").textContent = message;
+  $("notice").style.background = error ? "#fbe9e8" : "#f5eee3";
+  $("notice").style.color = error ? "#8b2925" : "#6b4e36";
+  $("notice").classList.add("show");
+}
 function renderMode(){
   const t=window.RWLanguage.t();
-  $("formTitle").textContent=t[mode==="login"?"loginTitle":"signupTitle"];
-  $("formSubtitle").textContent=t[mode==="login"?"loginSub":"signupSub"];
-  $("submitBtn").textContent=t[mode==="login"?"loginButton":"signupButton"];
+  const reset = mode === "reset";
+  $("formTitle").textContent = reset ? (t.resetTitle || "Reset password") : t[mode==="login"?"loginTitle":"signupTitle"];
+  $("formSubtitle").textContent = reset ? (t.resetSub || "Choose a new password.") : t[mode==="login"?"loginSub":"signupSub"];
+  $("submitBtn").textContent = reset ? (t.resetButton || "Update password") : t[mode==="login"?"loginButton":"signupButton"];
   $("loginTab").classList.toggle("active",mode==="login");
   $("signupTab").classList.toggle("active",mode==="signup");
+  $("loginTab").hidden = reset; $("signupTab").hidden = reset;
   $("nameFields").hidden=mode!=="signup";
   $("loginOptions").hidden=mode!=="login";
+  $("password").hidden=reset;
+  $("password").required=!reset;
   $("password").autocomplete=mode==="login"?"current-password":"new-password";
   $("notice").classList.remove("show");
 }
 function setMode(next){mode=next;renderMode()}
 $("loginTab").addEventListener("click",()=>setMode("login"));
 $("signupTab").addEventListener("click",()=>setMode("signup"));
-$("authForm").addEventListener("submit",e=>{
+$("authForm").addEventListener("submit", async e=>{
   e.preventDefault();
   if(!$("authForm").reportValidity())return;
-  $("notice").textContent=window.RWLanguage.t().demo;
-  $("notice").classList.add("show");
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  const btn=$("submitBtn"); btn.disabled=true;
+  try {
+    if(mode==="signup"){
+      const fullName=[$("firstName").value.trim(),$("lastName").value.trim()].filter(Boolean).join(" ");
+      const {data,error}=await rwSupabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+      if(error) throw error;
+      if(data.session){ location.href="dashboard.html"; }
+      else showNotice("Account created. You can now log in with this email and password.");
+    } else if(mode==="login"){
+      const {error}=await rwSupabase.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      location.href="dashboard.html";
+    } else {
+      const {error}=await rwSupabase.auth.updateUser({password});
+      if(error) throw error;
+      showNotice("Password updated. Please log in.");
+      setMode("login");
+    }
+  } catch(err) {
+    let msg=err.message || "Something went wrong. Please try again.";
+    if(/already registered|already exists|user already/i.test(msg)) msg="This email is already registered. Please log in.";
+    showNotice(msg,true);
+  } finally { btn.disabled=false; }
 });
-$("forgot").addEventListener("click",e=>{
+$("forgot").addEventListener("click",async e=>{
   e.preventDefault();
-  $("notice").textContent=window.RWLanguage.t().forgotDemo;
-  $("notice").classList.add("show");
+  const email=$("email").value.trim();
+  if(!email){showNotice("Enter your email address first.",true);return;}
+  try{
+    const {error}=await rwSupabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+"?mode=reset"});
+    if(error)throw error;
+    showNotice("If this email has an account, a password reset link has been sent.");
+  }catch(err){showNotice(err.message,true);}
 });
 window.addEventListener("rw-language-change",renderMode);
+rwSupabase.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY") setMode("reset");
+});
 renderMode();
 </script>
 </body>
