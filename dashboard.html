@@ -28,7 +28,7 @@ h1{font:500 clamp(34px,6vw,48px)/1.05 Georgia,serif;margin:14px 0}
 .panel p{color:var(--muted);font-size:14px;line-height:1.7}
 .empty{margin-top:20px;padding:28px 20px;text-align:center;border:1px dashed #d8c7ae;border-radius:14px;background:#fcf8f1}
 .empty .symbol{font-size:30px;color:#b28a54}
-.primary{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:9px;background:linear-gradient(135deg,#d9bc85,#b78b50);color:#2c1820;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.08em}
+.secondary-link{display:inline-block;margin:16px 0 0 14px;color:#946e42;text-decoration:none;font-size:11px;font-weight:700}.primary{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:9px;background:linear-gradient(135deg,#d9bc85,#b78b50);color:#2c1820;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.08em}
 .small{font-size:12px!important;color:#9b8985!important}
 @media(max-width:520px){.topbar{height:auto;min-height:70px;padding:12px 14px}.brand{font-size:18px}.actions{gap:6px}.lang button,.logout{padding:9px 10px;font-size:11px}main{margin:22px auto}}
 </style>
@@ -56,8 +56,9 @@ h1{font:500 clamp(34px,6vw,48px)/1.05 Georgia,serif;margin:14px 0}
     <div class="empty">
       <div class="symbol">✦</div>
       <h3 id="emptyTitle">Your first invitation starts here</h3>
-      <p id="emptyText">The invitation creator is the next step. You can explore the available designs in the meantime.</p>
-      <a class="primary" id="browse" href="index.html#designs">EXPLORE DESIGNS</a>
+      <p id="emptyText">Start adding your names, family details, photos and wedding events.</p>
+      <a class="primary" id="createInvitation" href="invitation-creator.html">CREATE INVITATION</a>
+      <a class="secondary-link" id="browse" href="index.html#designs">EXPLORE DESIGNS</a>
     </div>
   </section>
   <p class="small" id="accountNote">Your account is signed in securely.</p>
@@ -74,15 +75,15 @@ const copy={
   eyebrow:"YOUR ACCOUNT",heading:"Welcome to Royal Wedding",loading:"Loading your account…",
   myInvitations:"My Invitations",intro:"Your wedding invitations will appear here.",
   emptyTitle:"Your first invitation starts here",
-  emptyText:"The invitation creator is the next step. You can explore the available designs in the meantime.",
-  browse:"EXPLORE DESIGNS",logout:"Log out",note:"Your account is signed in securely."
+  emptyText:"Start adding your names, family details, photos and wedding events.",
+  create:"CREATE INVITATION",browse:"EXPLORE DESIGNS",logout:"Log out",note:"Your account is signed in securely."
  },
  hi:{
   eyebrow:"आपका अकाउंट",heading:"रॉयल वेडिंग में आपका स्वागत है",loading:"आपका अकाउंट खुल रहा है…",
   myInvitations:"मेरे निमंत्रण",intro:"आपके शादी के निमंत्रण यहाँ दिखाई देंगे।",
   emptyTitle:"आपका पहला निमंत्रण यहाँ से शुरू होगा",
-  emptyText:"निमंत्रण बनाने की सुविधा अगला चरण है। तब तक आप उपलब्ध डिज़ाइन देख सकते हैं।",
-  browse:"डिज़ाइन देखें",logout:"लॉग आउट",note:"आपका अकाउंट सुरक्षित रूप से लॉग इन है।"
+  emptyText:"अपने नाम, परिवार की जानकारी, फोटो और शादी के कार्यक्रम जोड़ना शुरू करें।",
+  create:"निमंत्रण बनाएँ",browse:"डिज़ाइन देखें",logout:"लॉग आउट",note:"आपका अकाउंट सुरक्षित रूप से लॉग इन है।"
  }
 };
 function applyLanguage(){
@@ -91,6 +92,7 @@ function applyLanguage(){
  for(const id of ["eyebrow","heading","myInvitations","intro","emptyTitle","emptyText","logout","accountNote"])
    document.getElementById(id).textContent=t[id==="accountNote"?"note":id];
  document.getElementById("browse").textContent=t.browse;
+ document.getElementById("createInvitation").textContent=t.create;
  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
  document.documentElement.lang=lang;
 }
