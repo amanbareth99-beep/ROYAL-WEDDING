@@ -31,6 +31,12 @@ function render(){
  setText("yourName",yourName);setText("partnerName",partnerName);
  setText("yourRole",draft.creatorRole==="bride"?(lang==="hi"?"दुल्हन":t().bride):(lang==="hi"?"दूल्हा":t().groom));
  setText("partnerRole",draft.creatorRole==="bride"?(lang==="hi"?"दूल्हा":t().groom):(lang==="hi"?"दुल्हन":t().bride));
+ const groomIsYou=draft.creatorRole!=="bride";
+ const groomName=groomIsYou?yourName:partnerName,brideName=groomIsYou?partnerName:yourName;
+ const groomPhoto=groomIsYou?draft.yourPhotoData:draft.partnerPhotoData,bridePhoto=groomIsYou?draft.partnerPhotoData:draft.yourPhotoData;
+ setText("introGroomName",groomName);setText("introBrideName",brideName);
+ const setIntroPhoto=(id,initialId,src,name)=>{const img=$(id),initial=$(initialId);if(src){img.src=src;img.hidden=false;initial.hidden=true;}else{img.hidden=true;initial.hidden=false;initial.textContent=(name||"?").trim().charAt(0).toUpperCase();}};
+ setIntroPhoto("introGroomPhoto","introGroomInitial",groomPhoto,groomName);setIntroPhoto("introBridePhoto","introBrideInitial",bridePhoto,brideName);
  const familySummary=prefix=>[draft[prefix+"Father"],draft[prefix+"Mother"],draft[prefix+"Grandfather"],draft[prefix+"Grandmother"]].filter(Boolean).join(" · ");
  setText("yourFamily",familySummary("your"));setText("partnerFamily",familySummary("partner"));
  setText("familyYourName",yourName);setText("familyPartnerName",partnerName);
@@ -87,20 +93,15 @@ function startInvitation(){
  const button=$("openInvitation");
  if(button.dataset.started==="1")return;
  button.dataset.started="1";
- const scene=document.querySelector(".palace-scene");
- // AudioContext is created/resumed directly inside the user's tap so mobile browsers permit sound.
+ const stage=$("cinematicStage");
  const ctx=getAudio();
  if(ctx&&ctx.state==="suspended")ctx.resume().catch(()=>{});
- sound("open");
+ sound("couple");
  button.disabled=true;
- button.querySelector("span").textContent=lang==="hi"?"निमंत्रण खुल रहा है…":"OPENING INVITATION…";
- scene.classList.add("opened");
- // Move forward even if a browser drops a transition event.
- window.setTimeout(()=>{
-   showPage(1);
-   sound("couple");
-   button.disabled=false;
- },1900);
+ button.querySelector("span").textContent=lang==="hi"?"स्वागत है…":"REVEALING…";
+ stage.classList.add("playing");
+ // The reveal is intentionally self-contained; the existing invitation pages remain unchanged.
+ window.setTimeout(()=>{showPage(1);sound("page");},6200);
 }
 function applyLanguage(){
  lang=window.RWLanguage?.get?.()||localStorage.getItem(LANG_KEY)||lang;
@@ -116,6 +117,8 @@ function goBack(){if(page>1){showPage(page-1);sound("page");}else if(page===1){s
 draft=readDraft()||{};
 if(!Object.keys(draft).length){$("loadError").hidden=false;$("loadError").textContent=lang==="hi"?"सेव किया हुआ ड्राफ्ट नहीं मिला। कृपया वापस जाकर जानकारी सेव करें।":"No saved draft was found. Please return to the creator and save your details.";}
 else{try{render();}catch(error){console.error(error);$("loadError").hidden=false;$("loadError").textContent=lang==="hi"?"निमंत्रण की जानकारी दिखाने में समस्या आई।":"There was a problem displaying your invitation details.";}}
+const particleHost=$("cinemaParticles");
+if(particleHost){for(let i=0;i<34;i++){const particle=document.createElement("i");particle.className="cinema-particle";particle.style.left=((i*37)%100)+"%";particle.style.setProperty("--duration",(4.2+(i%7)*.55)+"s");particle.style.setProperty("--delay",(-((i%9)*.62))+"s");particle.style.setProperty("--drift",(((i%5)-2)*16)+"px");particleHost.append(particle);}}
 $("openInvitation").addEventListener("click",startInvitation);
 $("nextButton").addEventListener("click",goNext);
 $("backButton").addEventListener("click",goBack);
