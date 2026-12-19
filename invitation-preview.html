@@ -1,9 +1,105 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#351b25"><title>Royal Invitation Preview</title><link rel="stylesheet" href="invitation-preview.css"></head>
-<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-<header class="topbar"><a class="brand" href="dashboard.html">ROYAL <span>WEDDING</span></a><div class="top-actions"><div class="lang"><button data-lang="en" type="button">EN</button><button data-lang="hi" type="button">हिंदी</button></div><a class="back" href="dashboard.html" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</a></div></header>
-<main class="wrap"><div class="eyebrow" data-en="A FIRST LOOK AT YOUR CELEBRATION" data-hi="आपके उत्सव की पहली झलक">A FIRST LOOK AT YOUR CELEBRATION</div><h1 data-en="Your Royal Invitation" data-hi="आपका शाही निमंत्रण">Your Royal Invitation</h1><p class="intro" data-en="A little preview of a day made unforgettable. Review your details and make changes whenever you wish." data-hi="एक यादगार दिन की खूबसूरत झलक। अपनी जानकारी देखें और जब चाहें बदलाव करें।">A little preview of a day made unforgettable. Review your details and make changes whenever you wish.</p>
-<div class="stage"><div class="stage-glow"></div><article class="card" id="invitationCard"><div class="card-back"></div><div class="card-edge"></div><div class="card-inner"><div class="corner corner-tl">✦</div><div class="corner corner-tr">✦</div><div class="corner corner-bl">✦</div><div class="corner corner-br">✦</div><div class="ornament">✧ &nbsp; TOGETHER WITH THEIR FAMILIES &nbsp; ✧</div><div class="small-title" data-en="THE WEDDING CELEBRATION OF" data-hi="शुभ विवाह">THE WEDDING CELEBRATION OF</div><div class="couple"><div class="person"><div class="portrait-frame"><img id="yourPhoto" alt=""></div><h2 id="yourName">Your Name</h2><p id="yourFamily"></p></div><div class="and">&amp;</div><div class="person"><div class="portrait-frame"><img id="partnerPhoto" alt=""></div><h2 id="partnerName">Your Partner</h2><p id="partnerFamily"></p></div></div><img id="couplePhoto" class="couple-photo" alt="" hidden><div class="divider"><span>❧</span></div><p id="message" class="message"></p><div class="date" id="date"></div><div class="venue" id="venue"></div><div class="bottom-ornament">✦ &nbsp; WITH LOVE AND BLESSINGS &nbsp; ✦</div></div></article></div>
-<section class="details-wrap"><div class="details-heading" data-en="THE CELEBRATION DETAILS" data-hi="समारोह की जानकारी">THE CELEBRATION DETAILS</div><section class="details" id="details"></section></section>
-<div class="actions"><button class="secondary" id="edit" data-en="← Back and edit details" data-hi="← वापस जाकर जानकारी एडिट करें">← Back and edit details</button><button class="primary" id="next" data-en="Continue to next step →" data-hi="अगले चरण पर जाएँ →">Continue to next step →</button></div><p class="note" data-en="Preview only · Your draft is saved in this browser. Publishing, privacy and payment will be connected in the next stage." data-hi="यह केवल प्रीव्यू है · आपका ड्राफ्ट इसी ब्राउज़र में सेव है। पब्लिश, प्राइवेसी और पेमेंट अगले चरण में जोड़े जाएँगे।">Preview only · Your draft is saved in this browser. Publishing, privacy and payment will be connected in the next stage.</p><p id="loadError" class="load-error" hidden></p></main>
-<script src="language.js"></script><script src="invitation-preview.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b111b">
+<title>Royal Wedding | Your Invitation</title>
+<link rel="stylesheet" href="invitation-preview.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="dashboard.html">ROYAL <span>WEDDING</span></a>
+  <div class="top-actions">
+    <div class="lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="hi">हिंदी</button></div>
+    <a class="dashboard-link" href="dashboard.html" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</a>
+  </div>
+</header>
+
+<main class="experience" id="experience">
+  <div class="topline">
+    <span class="eyebrow" data-en="A CELEBRATION BEGINS" data-hi="एक उत्सव की शुरुआत">A CELEBRATION BEGINS</span>
+    <span class="step-count" id="stepCount">01 / 06</span>
+  </div>
+  <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <section class="page page-cover active" data-page="0" aria-label="Invitation opening">
+    <div class="palace-scene">
+      <div class="palace-halo"></div><div class="palace-arch"></div>
+      <div class="door door-left"><span class="door-detail"></span></div>
+      <div class="door door-right"><span class="door-detail"></span></div>
+      <div class="door-light"></div>
+      <div class="cover-copy">
+        <div class="cover-kicker" data-en="YOU ARE CORDIALLY INVITED" data-hi="सादर आमंत्रित हैं">YOU ARE CORDIALLY INVITED</div>
+        <div class="cover-title">Royal <em>Wedding</em></div>
+        <div class="cover-rule"><span>✦</span></div>
+        <p data-en="A beautiful celebration. A story to remember." data-hi="एक खूबसूरत उत्सव। एक यादगार कहानी।">A beautiful celebration. A story to remember.</p>
+        <button class="open-button" id="openInvitation" type="button"><span data-en="OPEN INVITATION" data-hi="निमंत्रण खोलें">OPEN INVITATION</span><b>✦</b></button>
+        <small data-en="Tap to begin the royal experience" data-hi="शाही अनुभव शुरू करने के लिए टैप करें">Tap to begin the royal experience</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="1" aria-label="Couple introduction" hidden>
+    <div class="page-heading"><span class="section-kicker" data-en="THE WEDDING CELEBRATION OF" data-hi="शुभ विवाह">THE WEDDING CELEBRATION OF</span><h1 data-en="Two Hearts, One Beautiful Story" data-hi="दो दिल, एक खूबसूरत कहानी">Two Hearts, One Beautiful Story</h1><p data-en="Together with their families, joyfully invite you to celebrate." data-hi="अपने परिवारों के साथ आपको इस शुभ अवसर पर सादर आमंत्रित करते हैं।">Together with their families, joyfully invite you to celebrate.</p></div>
+    <div class="couple-layout">
+      <article class="person-panel"><div class="portrait-shell"><img id="yourPhoto" alt="Your portrait" hidden><span class="portrait-placeholder">✧</span></div><div class="person-role" id="yourRole">THE GROOM</div><h2 id="yourName">Your Name</h2><p id="yourFamily"></p></article>
+      <div class="ampersand">&amp;</div>
+      <article class="person-panel"><div class="portrait-shell"><img id="partnerPhoto" alt="Partner portrait" hidden><span class="portrait-placeholder">✧</span></div><div class="person-role" id="partnerRole">THE BRIDE</div><h2 id="partnerName">Your Partner</h2><p id="partnerFamily"></p></article>
+    </div>
+    <figure class="couple-photo-wrap" id="couplePhotoWrap" hidden><img id="couplePhoto" alt="Couple photograph"></figure>
+    <div class="page-ornament">✦ ❧ ✦</div>
+  </section>
+
+  <section class="page" data-page="2" hidden aria-label="Family introduction">
+    <div class="page-heading"><span class="section-kicker" data-en="WITH THE BLESSINGS OF" data-hi="आशीर्वाद सहित">WITH THE BLESSINGS OF</span><h1 data-en="Our Beloved Families" data-hi="हमारे प्रिय परिवार">Our Beloved Families</h1><p data-en="Their love and blessings make this celebration complete." data-hi="उनका प्यार और आशीर्वाद इस उत्सव को पूर्ण बनाते हैं।">Their love and blessings make this celebration complete.</p></div>
+    <div class="family-grid">
+      <article class="family-panel"><div class="family-seal">✧</div><h2 id="familyYourName">Your Family</h2><div id="familyYourDetails" class="family-lines"></div></article>
+      <article class="family-panel"><div class="family-seal">✧</div><h2 id="familyPartnerName">Partner's Family</h2><div id="familyPartnerDetails" class="family-lines"></div></article>
+    </div>
+    <div class="family-extra" id="familyExtra" hidden><h3 data-en="With our extended family" data-hi="हमारे विस्तृत परिवार सहित">With our extended family</h3><div id="familyExtraLines"></div></div>
+  </section>
+
+  <section class="page" data-page="3" hidden aria-label="Invitation message">
+    <div class="message-stage">
+      <div class="message-frame">
+        <div class="message-flourish">❧</div>
+        <span class="section-kicker" data-en="A HEARTFELT INVITATION" data-hi="स्नेहपूर्ण निमंत्रण">A HEARTFELT INVITATION</span>
+        <h1 data-en="Your presence will make our day more special" data-hi="आपकी उपस्थिति हमारे दिन को और खास बनाएगी">Your presence will make our day more special</h1>
+        <p id="invitationMessage">With the blessings of our family, we invite you to join us in celebrating our special day.</p>
+        <div class="message-signoff" data-en="With love &amp; blessings" data-hi="स्नेह एवं आशीर्वाद सहित">With love &amp; blessings</div>
+        <div class="message-flourish">✦</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="4" hidden aria-label="Wedding events">
+    <div class="page-heading"><span class="section-kicker" data-en="SAVE THE CELEBRATION" data-hi="समारोह की तारीखें">SAVE THE CELEBRATION</span><h1 data-en="Wedding Festivities" data-hi="शादी के उत्सव">Wedding Festivities</h1><p data-en="Join us for every beautiful moment." data-hi="हर खूबसूरत पल में हमारे साथ शामिल हों।">Join us for every beautiful moment.</p></div>
+    <div class="wedding-date-banner"><span data-en="THE WEDDING DAY" data-hi="शुभ विवाह">THE WEDDING DAY</span><strong id="weddingDate">Date to be announced</strong><small id="weddingTime"></small></div>
+    <div id="eventsList" class="events-list"></div>
+    <div class="reception-panel" id="receptionPanel" hidden><span class="section-kicker" data-en="A CELEBRATION TO FOLLOW" data-hi="इसके बाद स्वागत समारोह">A CELEBRATION TO FOLLOW</span><h2 data-en="Reception" data-hi="रिसेप्शन">Reception</h2><p id="receptionText"></p></div>
+  </section>
+
+  <section class="page" data-page="5" hidden aria-label="Venue and guest information">
+    <div class="page-heading"><span class="section-kicker" data-en="WE LOOK FORWARD TO WELCOMING YOU" data-hi="आपका स्वागत करने की प्रतीक्षा रहेगी">WE LOOK FORWARD TO WELCOMING YOU</span><h1 data-en="Venue & Guest Details" data-hi="वेन्यू एवं मेहमानों की जानकारी">Venue &amp; Guest Details</h1><p data-en="Your presence is the most precious gift." data-hi="आपकी उपस्थिति हमारे लिए सबसे अनमोल उपहार है।">Your presence is the most precious gift.</p></div>
+    <div class="venue-card"><div class="venue-icon">⌖</div><span class="section-kicker" data-en="THE CELEBRATION VENUE" data-hi="समारोह स्थल">THE CELEBRATION VENUE</span><h2 id="venueName">Venue</h2><p id="venueAddress"></p><a id="mapLink" class="map-link" href="#" target="_blank" rel="noopener" hidden data-en="VIEW DIRECTIONS ↗" data-hi="रास्ता देखें ↗">VIEW DIRECTIONS ↗</a></div>
+    <div class="guest-grid">
+      <article class="guest-card" id="contactCard" hidden><span class="section-kicker" data-en="FOR QUERIES" data-hi="संपर्क के लिए">FOR QUERIES</span><h3 data-en="Contact" data-hi="संपर्क">Contact</h3><p id="contactText"></p></article>
+      <article class="guest-card" id="stayCard" hidden><span class="section-kicker" data-en="GUEST ARRANGEMENTS" data-hi="मेहमानों की व्यवस्था">GUEST ARRANGEMENTS</span><h3 data-en="Stay & Parking" data-hi="ठहरने एवं पार्किंग की व्यवस्था">Stay &amp; Parking</h3><p id="stayText"></p></article>
+    </div>
+    <div class="final-blessing"><span>✦</span><p data-en="Your presence will make our celebration complete." data-hi="आपकी उपस्थिति हमारे उत्सव को पूर्ण बनाएगी।">Your presence will make our celebration complete.</p><strong>With love, always.</strong></div>
+  </section>
+
+  <div class="navigation" id="navigation" hidden>
+    <button class="back-button" id="backButton" type="button" data-en="← BACK" data-hi="← वापस">← BACK</button>
+    <button class="next-button" id="nextButton" type="button"><span id="nextLabel">CONTINUE</span><b>→</b></button>
+  </div>
+  <p class="page-footnote" id="pageFootnote" data-en="A Royal Wedding invitation · Made with love" data-hi="रॉयल वेडिंग निमंत्रण · स्नेह के साथ बनाया गया">A Royal Wedding invitation · Made with love</p>
+  <p class="load-error" id="loadError" hidden></p>
+  <button class="edit-link" id="editDetails" type="button" data-en="Back to creator · Edit invitation details" data-hi="क्रिएटर पर वापस जाएँ · जानकारी एडिट करें">Back to creator · Edit invitation details</button>
+</main>
+<script src="language.js"></script>
+<script src="invitation-preview.js"></script>
+</body>
+</html>
