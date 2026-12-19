@@ -50,12 +50,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Cinematic 3D couple reveal: no doors, no palace illustration, no external media. */
 .page-cover{min-height:clamp(500px,calc(100svh - 180px),760px)}
-.cinematic-stage{position:relative;isolation:isolate;overflow:hidden;min-height:inherit;display:grid;place-items:center;border:3px double #c8a064;border-radius:13px;background:radial-gradient(ellipse at 50% 43%,#70402f 0,#3b1b27 38%,#1a0b13 78%,#10070c 100%);box-shadow:0 24px 60px #0008,inset 0 0 0 5px #fff1,inset 0 0 0 8px #c8a06466,inset 0 0 28px #c89b5630;perspective:1100px}
-/* Wedding-card inspired antique-gold frame, limited to the opening page. */
-.cinematic-stage:before{content:"";position:absolute;inset:12px;border:1px solid #d8b77b99;border-radius:7px;box-shadow:inset 0 0 0 3px #c89b5622,0 0 0 1px #5b351f66;pointer-events:none;z-index:8}
-.cinematic-stage:after{content:"❧  ✦  ❧";position:absolute;z-index:9;left:50%;top:13px;transform:translateX(-50%);width:calc(100% - 54px);height:calc(100% - 26px);display:flex;align-items:flex-start;justify-content:center;padding-top:1px;box-sizing:border-box;color:#f0d49a;font:700 17px/1 Georgia,serif;letter-spacing:5px;text-shadow:0 1px 0 #6c401f,0 0 9px #e8bd6b99;pointer-events:none;background:linear-gradient(90deg,transparent,#d5ad6b88 12%,transparent 29%,transparent 71%,#d5ad6b88 88%,transparent) top 8px center/100% 1px no-repeat,linear-gradient(90deg,transparent,#d5ad6b88 12%,transparent 29%,transparent 71%,#d5ad6b88 88%,transparent) bottom 8px center/100% 1px no-repeat;}
-.cinematic-stage{outline:1px solid #e8c98755;outline-offset:-5px}
-@media(max-width:620px){.cinematic-stage:before{inset:9px}.cinematic-stage:after{top:10px;width:calc(100% - 42px);height:calc(100% - 20px);font-size:14px;letter-spacing:3px}}
+.cinematic-stage{position:relative;isolation:isolate;overflow:hidden;min-height:inherit;display:grid;place-items:center;border:1px solid #c8a064;border-radius:7px;background:radial-gradient(ellipse at 50% 43%,#70402f 0,#3b1b27 38%,#1a0b13 78%,#10070c 100%);box-shadow:0 24px 60px #0008,inset 0 0 0 6px #fff1,inset 0 0 0 8px #c8a06455;perspective:1100px}
+.cinematic-stage:before{content:"";position:absolute;inset:12px;border:1px solid #d8b77b55;pointer-events:none;z-index:8}
 .cinema-vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 30%,#090409aa 100%);pointer-events:none}
 .cinema-glow{position:absolute;z-index:0;width:72%;height:62%;left:14%;top:17%;border-radius:50%;background:radial-gradient(ellipse,#ffdf9b66 0,#c58b4b35 36%,transparent 72%);filter:blur(22px);opacity:.45;transform:scale(.72);transition:opacity 2.2s ease,transform 2.8s cubic-bezier(.2,.7,.1,1)}
 .cinema-beam{position:absolute;z-index:1;top:-28%;width:30%;height:150%;opacity:0;filter:blur(12px);background:linear-gradient(180deg,#fff2c900,#ffd88b24 38%,#fff1c91c 58%,transparent);transform-origin:top center;pointer-events:none}
@@ -82,3 +78,19 @@ button,a{-webkit-tap-highlight-color:transparent}
 @keyframes personFloat{from{translate:0 0}to{translate:0 -7px}}
 @media(max-width:620px){.page-cover{min-height:calc(100svh - 180px)}.cinematic-stage{min-height:inherit}.cinema-intro-copy{padding:30px 12px}.cinema-intro-copy h1{font-size:clamp(40px,12vw,62px)}.cinema-couple{padding:28px 10px}.cinema-portraits{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:3px}.cinema-photo-frame{width:clamp(92px,29vw,142px);margin-bottom:11px}.cinema-person h2{font-size:clamp(17px,5vw,25px)}.cinema-ampersand{font-size:32px;padding-bottom:35px}.cinema-title-top{font-size:8px;letter-spacing:2px;margin-bottom:18px}.cinema-bottom-line{font-size:7px;letter-spacing:1.6px;margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.cinema-particle{animation:none!important}.cinematic-stage.playing .cinema-beam{animation:none!important}}
+
+
+/* Royal wedding invitation scroll: the burgundy parchment unrolls vertically from its centre. */
+.cinematic-stage{overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#5b2b38 0,#32131f 62%,#170910 100%);}
+.royal-scroll-sheet{position:absolute;z-index:4;inset:9% 7%;pointer-events:none;clip-path:inset(49.4% 0 49.4% 0 round 3px);background:linear-gradient(90deg,#260b15 0%,#5b1425 7%,#781b2d 18%,#651626 50%,#781b2d 82%,#4a1020 94%,#260b15 100%);box-shadow:0 0 35px #070207aa,inset 0 0 28px #16050b99;transition:clip-path 2.15s cubic-bezier(.18,.72,.18,1);}
+.scroll-inner-border{position:absolute;inset:12px;border:1px solid #d5b16d;box-shadow:inset 0 0 0 4px #d5b16d22,inset 0 0 0 6px #f4dca044;}
+.scroll-inner-border:before,.scroll-inner-border:after{content:"✦";position:absolute;left:50%;transform:translateX(-50%);color:#f0d49a;text-shadow:0 0 10px #f3d18a;font-size:19px}
+.scroll-inner-border:before{top:8px}.scroll-inner-border:after{bottom:8px}
+.scroll-rod{position:absolute;left:-1.5%;width:103%;height:22px;border:1px solid #e0bd79;border-radius:9px;background:linear-gradient(180deg,#f0d49a 0%,#9c6b35 18%,#4a1822 42%,#8f5a32 70%,#e7c47e 100%);box-shadow:0 5px 12px #09030899,inset 0 1px 3px #fff9;transition:top 2.15s cubic-bezier(.18,.72,.18,1),bottom 2.15s cubic-bezier(.18,.72,.18,1),transform 2.15s ease}
+.scroll-rod:before,.scroll-rod:after{content:"❧";position:absolute;top:-5px;color:#f0d49a;font-size:22px;text-shadow:0 2px 4px #16070b}.scroll-rod:before{left:8px}.scroll-rod:after{right:8px;transform:scaleX(-1)}
+.scroll-rod-top{top:calc(50% - 11px)}.scroll-rod-bottom{top:calc(50% - 11px);transform:translateY(0)}
+.cinematic-stage.playing .royal-scroll-sheet{clip-path:inset(0 0 0 0 round 3px)}
+.cinematic-stage.playing .scroll-rod-top{top:0;transform:translateY(-1px)}.cinematic-stage.playing .scroll-rod-bottom{top:calc(100% - 22px);transform:translateY(1px)}
+.cinema-intro-copy{z-index:6}.cinema-couple{z-index:7}.cinema-vignette{z-index:5;pointer-events:none}
+@media(max-width:620px){.royal-scroll-sheet{inset:7% 5%}.scroll-rod{height:18px}.scroll-rod-top{top:calc(50% - 9px)}.scroll-rod-bottom{top:calc(50% - 9px)}.cinematic-stage.playing .scroll-rod-bottom{top:calc(100% - 18px)}}
+@media(prefers-reduced-motion:reduce){.royal-scroll-sheet,.scroll-rod{transition:none!important}}
