@@ -67,7 +67,7 @@ body:before,body:after{content:"";position:fixed;border:1px solid #d5b77c35;bord
 <script>
 const SUPABASE_URL = "https://yyeghzkmpznsifxgscvv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--";
-const rwSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const rwSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: "royal-wedding-auth-v1" });
 let mode = new URLSearchParams(location.search).get("mode") === "reset" ? "reset" : "login";
 const $ = id => document.getElementById(id);
 const selectedTemplate = new URLSearchParams(location.search).get("template");
@@ -147,6 +147,8 @@ rwSupabase.auth.onAuthStateChange((event,session)=>{
   if(event==="PASSWORD_RECOVERY") setMode("reset");
 });
 renderMode();
+// Reuse an existing signed-in session when a customer returns to choose another design.
+(async()=>{ if(mode!=="login") return; try { const {data,error}=await rwSupabase.auth.getSession(); if(!error && data?.session) afterAuthentication(); } catch(e){ console.warn("Session check unavailable",e); } })();
 </script>
 </body>
 </html>

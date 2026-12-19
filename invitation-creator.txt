@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const client = window.supabase?.createClient(
     "https://yyeghzkmpznsifxgscvv.supabase.co",
-    "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--"
+    "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--", { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storage:window.localStorage, storageKey:"royal-wedding-auth-v1" }
   );
   let accountKey = "guest";
   let currentLang = window.RWLanguage?.get?.() || "en";
@@ -55,8 +55,8 @@
   async function save(){try{const data=collect();for(const [input,key] of [["yourPhoto","yourPhotoData"],["partnerPhoto","partnerPhotoData"],["couplePhoto","couplePhotoData"]]){const image=await imageAsData(input);if(image)data[key]=image;else{const previous=JSON.parse(localStorage.getItem("rwInvitationDraft:"+accountKey)||"{}");if(previous[key])data[key]=previous[key];}}localStorage.setItem("rwInvitationDraft:"+accountKey,JSON.stringify(data));localStorage.setItem("rwActiveDraftKey","rwInvitationDraft:"+accountKey);return true;}catch(e){notify("Unable to save this draft in browser storage. Please try smaller photos.",true);return false;}}
   function restore(){try{const raw=localStorage.getItem("rwInvitationDraft:"+accountKey);if(!raw)return;const d=JSON.parse(raw);Object.entries(d).forEach(([id,value])=>{const el=$(id);if(el&&typeof value==="string"&&!id.endsWith("Data"))el.value=value;});[["yourPhotoData","yourPhotoPreview","previewYourPhoto"],["partnerPhotoData","partnerPhotoPreview","previewPartnerPhoto"],["couplePhotoData","couplePhotoPreview","previewCouplePhoto"]].forEach(([key,preview,target])=>{if(d[key]){if($(preview)){$(preview).src=d[key];$(preview).hidden=false;}if($(target)){$(target).src=d[key];$(target).hidden=false;}const input=key.replace("Data","");if($(input))$(input).required=false;}});if(d.creatorRole){const radio=document.querySelector(`[name="creatorRole"][value="${d.creatorRole}"]`);if(radio)radio.checked=true;}$("rsvpEnabled").checked=!!d.rsvpEnabled;$("yourFamilyRows").replaceChildren();(d.familyRows||[]).forEach(v=>addFamilyRow(v[0],v[1]));$("eventRows").replaceChildren();(d.events||[]).forEach(v=>addEventRow(...v));updatePreview();}catch(e){console.warn("Could not restore draft",e);}}
   async function init(){
-    if(!client){location.replace("auth.html");return;}
-    const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("auth.html");return;}
+    if(!client){location.replace("auth.html"+location.search);return;}
+    const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("auth.html"+location.search);return;}
     accountKey=data.session.user.id||"account";restore();if(!$("yourFamilyRows").children.length)addFamilyRow();if(!$("eventRows").children.length)addEventRow();updatePreview();
   }
   $("customMusic").addEventListener("change",()=>{const hasSong=!!$("customMusic").files?.length;$("musicStatus").textContent=hasSong?(currentLang==="hi"?"♪ आपका म्यूजिक चुना गया · डिफॉल्ट बंद":"♪ Your music selected · default paused"):(currentLang==="hi"?"🔒 डिफॉल्ट ट्रैक सुरक्षित":"🔒 Default track reserved");});

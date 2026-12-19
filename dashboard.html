@@ -68,7 +68,7 @@ h1{font:500 clamp(34px,6vw,48px)/1.05 Georgia,serif;margin:14px 0}
 <script>
 const client=window.supabase.createClient(
   "https://yyeghzkmpznsifxgscvv.supabase.co",
-  "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--"
+  "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--", { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: "royal-wedding-auth-v1" }
 );
 const copy={
  en:{

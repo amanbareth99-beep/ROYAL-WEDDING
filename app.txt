@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://yyeghzkmpznsifxgscvv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YctrISK6028QxRehRP56bw_pvFniK--";
-window.rwSupabase = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+window.rwSupabase = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: "royal-wedding-auth-v1" });
 
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("mainNav");
