@@ -84,10 +84,23 @@ function sound(kind){
  else if(kind==="finish"){tone(523,0,.5,"sine",.022);tone(659,.18,.55,"sine",.022);tone(784,.36,.65,"sine",.02);tone(1046,.55,.9,"sine",.016);}
 }
 function startInvitation(){
- if($("openInvitation").disabled)return;
- $("openInvitation").disabled=true;
- const scene=document.querySelector(".palace-scene");scene.classList.add("opened");sound("open");
- window.setTimeout(()=>{showPage(1);sound("couple");},1450);
+ const button=$("openInvitation");
+ if(button.dataset.started==="1")return;
+ button.dataset.started="1";
+ const scene=document.querySelector(".palace-scene");
+ // AudioContext is created/resumed directly inside the user's tap so mobile browsers permit sound.
+ const ctx=getAudio();
+ if(ctx&&ctx.state==="suspended")ctx.resume().catch(()=>{});
+ sound("open");
+ button.disabled=true;
+ button.querySelector("span").textContent=lang==="hi"?"निमंत्रण खुल रहा है…":"OPENING INVITATION…";
+ scene.classList.add("opened");
+ // Move forward even if a browser drops a transition event.
+ window.setTimeout(()=>{
+   showPage(1);
+   sound("couple");
+   button.disabled=false;
+ },1900);
 }
 function applyLanguage(){
  lang=window.RWLanguage?.get?.()||localStorage.getItem(LANG_KEY)||lang;
@@ -98,7 +111,7 @@ function applyLanguage(){
  $("nextLabel").textContent=page===total-1?(lang==="hi"?"समाप्त":"FINISH ✦"):(lang==="hi"?"अगला पेज":"NEXT PAGE");
  if(draft&&Object.keys(draft).length)render();
 }
-function goNext(){if(page<total-1){showPage(page+1);sound("page");}else{sound("finish");$("editDetails").focus();$("editDetails").scrollIntoView({behavior:"smooth",block:"center"});}}
+function goNext(){if(page<total-1){showPage(page+1);sound("page");}else{sound("finish");const edit=$("editDetails");edit.focus();edit.scrollIntoView({behavior:"smooth",block:"center"});}}
 function goBack(){if(page>1){showPage(page-1);sound("page");}else if(page===1){showPage(0);sound("page");}}
 draft=readDraft()||{};
 if(!Object.keys(draft).length){$("loadError").hidden=false;$("loadError").textContent=lang==="hi"?"सेव किया हुआ ड्राफ्ट नहीं मिला। कृपया वापस जाकर जानकारी सेव करें।":"No saved draft was found. Please return to the creator and save your details.";}
