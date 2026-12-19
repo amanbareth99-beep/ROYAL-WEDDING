@@ -31,12 +31,6 @@ function render(){
  setText("yourName",yourName);setText("partnerName",partnerName);
  setText("yourRole",draft.creatorRole==="bride"?(lang==="hi"?"दुल्हन":t().bride):(lang==="hi"?"दूल्हा":t().groom));
  setText("partnerRole",draft.creatorRole==="bride"?(lang==="hi"?"दूल्हा":t().groom):(lang==="hi"?"दुल्हन":t().bride));
- const groomIsYou=draft.creatorRole!=="bride";
- const groomName=groomIsYou?yourName:partnerName,brideName=groomIsYou?partnerName:yourName;
- const groomPhoto=groomIsYou?draft.yourPhotoData:draft.partnerPhotoData,bridePhoto=groomIsYou?draft.partnerPhotoData:draft.yourPhotoData;
- setText("introGroomName",groomName);setText("introBrideName",brideName);
- const setIntroPhoto=(id,initialId,src,name)=>{const img=$(id),initial=$(initialId);if(src){img.src=src;img.hidden=false;initial.hidden=true;}else{img.hidden=true;initial.hidden=false;initial.textContent=(name||"?").trim().charAt(0).toUpperCase();}};
- setIntroPhoto("introGroomPhoto","introGroomInitial",groomPhoto,groomName);setIntroPhoto("introBridePhoto","introBrideInitial",bridePhoto,brideName);
  const familySummary=prefix=>[draft[prefix+"Father"],draft[prefix+"Mother"],draft[prefix+"Grandfather"],draft[prefix+"Grandmother"]].filter(Boolean).join(" · ");
  setText("yourFamily",familySummary("your"));setText("partnerFamily",familySummary("partner"));
  setText("familyYourName",yourName);setText("familyPartnerName",partnerName);
@@ -56,18 +50,33 @@ function render(){
  const stay=[draft.stayInfo,draft.parkingInfo].filter(Boolean);$("stayCard").hidden=!stay.length;setText("stayText",stay.join("\n"));
  const template=(draft.template||"").toLowerCase();const scene=$("experience");scene.classList.remove("theme-midnight","theme-blue","theme-floral","theme-garden");if(template.includes("midnight"))scene.classList.add("theme-midnight");else if(template.includes("blue"))scene.classList.add("theme-blue");else if(template.includes("floral"))scene.classList.add("theme-floral");else if(template.includes("garden"))scene.classList.add("theme-garden");
 }
+function buildRoyalScrollPages(){
+ document.querySelectorAll('.page[data-page]:not([data-page="0"])').forEach(section=>{
+  if(section.dataset.scrollBuilt==="1")return;
+  const content=document.createElement('div');content.className='scroll-page-content';
+  while(section.firstChild)content.appendChild(section.firstChild);
+  const top=document.createElement('span');top.className='page-scroll-roller page-scroll-roller-top';top.setAttribute('aria-hidden','true');
+  const bottom=document.createElement('span');bottom.className='page-scroll-roller page-scroll-roller-bottom';bottom.setAttribute('aria-hidden','true');
+  section.append(content,top,bottom);section.dataset.scrollBuilt='1';
+ });
+}
 function showPage(next){
  page=Math.max(0,Math.min(total-1,next));
- document.querySelectorAll(".page[data-page]").forEach(section=>{const active=Number(section.dataset.page)===page;section.hidden=!active;section.classList.toggle("active",active);});
- $("stepCount").textContent=String(page+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
- $("progressFill").style.width=((page+1)/total*100)+"%";
- $("navigation").hidden=page===0;
- $("backButton").disabled=page===1;
- $("backButton").style.visibility=page===1?"hidden":"visible";
- $("nextLabel").textContent=page===total-1?(lang==="hi"?"समाप्त":"FINISH ✦"):(lang==="hi"?"अगला पेज":"NEXT PAGE");
- $("nextButton").querySelector("b").textContent=page===total-1?"✦":"→";
- $("pageFootnote").hidden=page===0;
- if(page>0){window.scrollTo({top:0,behavior:"smooth"});}
+ document.querySelectorAll('.page[data-page]').forEach(section=>{
+  const active=Number(section.dataset.page)===page;
+  section.hidden=!active;section.classList.toggle('active',active);
+  section.classList.remove('scroll-open');
+  if(active&&page>0){requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add('scroll-open')));}
+ });
+ $('stepCount').textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+ $('progressFill').style.width=((page+1)/total*100)+'%';
+ $('navigation').hidden=page===0;
+ $('backButton').disabled=page===1;
+ $('backButton').style.visibility=page===1?'hidden':'visible';
+ $('nextLabel').textContent=page===total-1?(lang==='hi'?'समाप्त':'FINISH ✦'):(lang==='hi'?'अगला पेज':'NEXT PAGE');
+ $('nextButton').querySelector('b').textContent=page===total-1?'✦':'→';
+ $('pageFootnote').hidden=page===0;
+ if(page>0){window.scrollTo({top:0,behavior:'smooth'});}
 }
 function getAudio(){
  if(audioContext)return audioContext;
@@ -90,18 +99,14 @@ function sound(kind){
  else if(kind==="finish"){tone(523,0,.5,"sine",.022);tone(659,.18,.55,"sine",.022);tone(784,.36,.65,"sine",.02);tone(1046,.55,.9,"sine",.016);}
 }
 function startInvitation(){
- const button=$("openInvitation");
- if(button.dataset.started==="1")return;
- button.dataset.started="1";
- const stage=$("cinematicStage");
- const ctx=getAudio();
- if(ctx&&ctx.state==="suspended")ctx.resume().catch(()=>{});
- sound("couple");
- button.disabled=true;
- button.querySelector("span").textContent=lang==="hi"?"स्वागत है…":"REVEALING…";
- stage.classList.add("playing");
- // The reveal is intentionally self-contained; the existing invitation pages remain unchanged.
- window.setTimeout(()=>{showPage(1);sound("page");},6200);
+ const button=$('openInvitation');
+ if(button.dataset.started==='1')return;
+ button.dataset.started='1';button.disabled=true;
+ const ctx=getAudio();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
+ sound('couple');
+ button.querySelector('span').textContent=lang==='hi'?'खोल रहे हैं…':'OPENING…';
+ showPage(1);
+ window.setTimeout(()=>sound('page'),950);
 }
 function applyLanguage(){
  lang=window.RWLanguage?.get?.()||localStorage.getItem(LANG_KEY)||lang;
@@ -124,5 +129,5 @@ $("nextButton").addEventListener("click",goNext);
 $("backButton").addEventListener("click",goBack);
 $("editDetails").addEventListener("click",()=>location.href="invitation-creator.html"+(draft.template?"?template="+encodeURIComponent(draft.template):""));
 window.addEventListener("rw-language-change",applyLanguage);
-applyLanguage();showPage(0);
+buildRoyalScrollPages();applyLanguage();showPage(0);
 })();
