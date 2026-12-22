@@ -150,3 +150,42 @@ button,a{-webkit-tap-highlight-color:transparent}
 .cover-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}.cover-copy .cover-title{margin:0}.cover-copy p{margin:0;color:#e8d5ad}.cover-copy small{color:#c8b68d;letter-spacing:.08em}.open-button{min-height:48px;max-width:100%;padding:0 19px;border:1px solid #e9cd8d!important;background:linear-gradient(135deg,#f1d79b,#b7833d)!important;color:#2d2115!important;box-shadow:0 7px 22px #0005;letter-spacing:.08em;font-size:11px!important}.open-button:disabled{opacity:.8}
 @media(max-width:420px){.mechanical-envelope-stage{min-height:calc(100svh - 155px);padding-inline:10px}.lux-envelope{width:84vw;height:clamp(205px,57vw,245px)}.envelope-topline{font-size:8px;letter-spacing:.15em}.cover-copy{gap:8px}.cover-copy .cover-title{font-size:clamp(32px,9vw,48px)}}
 @media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-front,.envelope-letter,.mechanical-lock{transition-duration:.01ms!important}}
+
+/* Full-screen royal envelope cover + matching emerald/gold inner invitation */
+html,body{background:#071c18}
+body{background:radial-gradient(ellipse at 50% 0,#174536 0,#0b2a22 48%,#061713 100%)}
+.ambient-a{background:#b18a45}.ambient-b{background:#1c654b}
+.experience{margin:0 auto 0;min-height:calc(100svh - 62px);width:min(900px,100%)}
+.experience.is-cover .topline,.experience.is-cover .progress-track{display:none}
+.page-cover{min-height:calc(100svh - 62px)!important;flex:1}
+.mechanical-envelope-stage{min-height:calc(100svh - 62px);height:calc(100svh - 62px);width:100%;border-radius:0;border:0;padding:clamp(18px,4vh,38px) 12px max(22px,env(safe-area-inset-bottom));gap:clamp(20px,5vh,42px);justify-content:space-evenly;background:radial-gradient(ellipse at 50% 43%,rgba(190,148,72,.28),transparent 48%),linear-gradient(145deg,#061b17 0%,#0c392d 48%,#061711 100%)}
+.lux-envelope{width:min(94vw,650px);height:clamp(285px,65vw,430px);max-height:46svh;}
+.envelope-front{background:linear-gradient(145deg,#1b5947,#0b3026 58%,#09251e);box-shadow:inset 0 0 0 2px rgba(231,197,126,.75),inset 0 0 0 8px rgba(231,197,126,.12)}
+.front-monogram{top:34%;bottom:auto;font-size:clamp(24px,5vw,36px)}
+.front-couple-names{position:absolute;z-index:2;left:7%;right:7%;top:52%;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff0c7;text-align:center;text-shadow:0 2px 5px #0009;font:600 clamp(17px,4.5vw,29px)/1.05 Georgia,serif;letter-spacing:.025em}
+.front-couple-names span{max-width:100%;overflow-wrap:anywhere}
+.front-couple-names i{font:700 8px Arial,sans-serif;letter-spacing:.32em;color:#e3c17b;font-style:normal;margin:2px 0}
+.front-caption{bottom:9%;font-size:clamp(6px,1.5vw,9px)}
+.envelope-flap{background:linear-gradient(180deg,#f7df9f,#bd914d 88%,#8b632f);}
+.cover-copy{width:100%;padding:0 8px;gap:10px}
+.cover-copy small{font-size:10px;text-align:center}
+.open-button{width:min(340px,88vw);min-height:54px;font-size:11px!important;letter-spacing:.14em;border:2px ridge #f5dfa8!important;box-shadow:0 8px 24px #0008,inset 0 1px #fff,0 0 0 3px #b78c4b55}
+/* The inner scroll pages now continue the envelope's emerald, ivory and antique-gold identity. */
+.page:not(.page-cover){background:radial-gradient(ellipse at 50% 32%,#174b3b 0%,#0d3329 54%,#08231d 100%);border-color:#d9b879;box-shadow:0 18px 42px #0008,inset 0 0 0 5px #f5dfad12,inset 0 0 0 8px #b88b4d66;}
+.page:not(.page-cover):before{border-color:#e4c98788}
+.page-scroll-roller{background:linear-gradient(180deg,#f9e5b8 0%,#b98749 18%,#174b3b 43%,#0c3026 73%,#f1d49a 100%)}
+.page-heading h1,.person-panel h2,.section-kicker,.person-role,.page-ornament,.final-blessing{color:#f0d69d}
+.person-panel{border-color:#d9b87999;background:linear-gradient(145deg,#f7eddd12,#03150f66);}
+.person-panel h2{color:#fff0cc}
+.person-panel p,.page-heading p{color:#d8c7a3}
+.message-frame{border-color:#d9b879;background:radial-gradient(ellipse at top,#fffdf4,#f1e2c9 80%)}
+@media(max-width:620px){
+ .experience{width:100%;min-height:calc(100svh - 58px)}
+ .page-cover{min-height:calc(100svh - 58px)!important}
+ .mechanical-envelope-stage{height:calc(100svh - 58px);min-height:calc(100svh - 58px);padding:20px 8px max(18px,env(safe-area-inset-bottom));gap:clamp(16px,4vh,30px)}
+ .lux-envelope{width:94vw;height:clamp(280px,70vw,390px);max-height:43svh}
+ .front-monogram{top:31%;font-size:clamp(24px,7vw,34px)}
+ .front-couple-names{top:50%;font-size:clamp(17px,5vw,26px)}
+ .front-caption{bottom:8%;letter-spacing:.14em}
+ .cover-copy{padding:0 5px}
+}

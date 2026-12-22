@@ -28,6 +28,9 @@ function render(){
  setImage("yourPhoto",draft.yourPhotoData);setImage("partnerPhoto",draft.partnerPhotoData);
  const couple=draft.couplePhotoData;if(couple){$("couplePhoto").src=couple;$("couplePhotoWrap").hidden=false;}else $("couplePhotoWrap").hidden=true;
  const yourName=draft.yourName||t().your,partnerName=draft.partnerName||t().partner;
+ const groomName=draft.creatorRole==="bride"?partnerName:yourName;
+ const brideName=draft.creatorRole==="bride"?yourName:partnerName;
+ setText("frontGroomName",groomName);setText("frontBrideName",brideName);
  setText("yourName",yourName);setText("partnerName",partnerName);
  setText("yourRole",draft.creatorRole==="bride"?(lang==="hi"?"दुल्हन":t().bride):(lang==="hi"?"दूल्हा":t().groom));
  setText("partnerRole",draft.creatorRole==="bride"?(lang==="hi"?"दूल्हा":t().groom):(lang==="hi"?"दुल्हन":t().bride));
@@ -62,6 +65,7 @@ function buildRoyalScrollPages(){
 }
 function showPage(next){
  page=Math.max(0,Math.min(total-1,next));
+ $('experience').classList.toggle('is-cover',page===0);
  document.querySelectorAll('.page[data-page]').forEach(section=>{
   const active=Number(section.dataset.page)===page;
   section.hidden=!active;section.classList.toggle('active',active);
