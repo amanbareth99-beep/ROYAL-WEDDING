@@ -1,69 +1,174 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092b25"><title>Royal Wedding Invitation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--forest:#092b25;--forest2:#123e34;--gold:#cba45c;--gold2:#f1d99a;--paper:#f7f0df;--ink:#382b20;--muted:#806c50;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Hind',system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#061d19;color:var(--paper);font:16px/1.6 var(--sans)}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
-/* cinematic cover stage */
-#opening{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at 50% 43%,#285747 0,#102f28 42%,#061713 100%);perspective:1400px;transition:opacity .8s ease,visibility .8s}
-#opening::before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 48%,transparent 0 9deg,rgba(242,211,143,.045) 10deg 10.5deg,transparent 11deg 20deg);animation:turn 55s linear infinite;mask-image:radial-gradient(ellipse,#000 0,transparent 67%)}
-#opening::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 20%,rgba(0,0,0,.45) 100%)}
-@keyframes turn{to{transform:rotate(360deg)}}
-.stage-glow{position:absolute;width:min(85vw,620px);aspect-ratio:1;border-radius:50%;background:#d7b36b;filter:blur(95px);opacity:.12;animation:breathe 4s ease-in-out infinite alternate}@keyframes breathe{to{opacity:.25;transform:scale(1.12)}}
-.cover-wrap{position:relative;z-index:2;width:min(88vw,410px);height:min(78svh,690px);min-height:500px;display:grid;place-items:center;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotateX(1deg) rotateY(-1deg)}50%{transform:translateY(-9px) rotateX(-1deg) rotateY(1deg)}}
-.cover-shadow{position:absolute;inset:12px -12px -14px 12px;border-radius:7px;background:#020b08;box-shadow:0 35px 65px #000b;transform:translateZ(-26px) rotate(2deg)}
-.cover{position:relative;width:100%;height:100%;overflow:hidden;border-radius:5px;background:linear-gradient(145deg,#174c3d,#0b3028 52%,#09251f);border:1px solid #e0c27e;box-shadow:inset 0 0 0 5px #123b30,inset 0 0 0 7px #a77c3b,inset 0 0 0 10px rgba(247,224,164,.3),0 22px 50px #0008;transform-style:preserve-3d}
-.cover:before{content:"";position:absolute;inset:15px;border:1px solid rgba(226,194,125,.85);outline:1px solid rgba(226,194,125,.25);outline-offset:5px;pointer-events:none}
-.cover:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(238,210,147,.12),transparent 55%),linear-gradient(120deg,transparent 20%,rgba(255,255,255,.06) 42%,transparent 55%);pointer-events:none}
-.corner{position:absolute;width:74px;height:74px;color:var(--gold2);opacity:.9;font:36px/1 var(--serif);display:grid;place-items:center}.tl{top:19px;left:19px}.tr{top:19px;right:19px;transform:scaleX(-1)}.bl{bottom:19px;left:19px;transform:scaleY(-1)}.br{bottom:19px;right:19px;transform:scale(-1)}
-.cover-content{position:absolute;inset:55px 32px;display:flex;align-items:center;flex-direction:column;text-align:center;justify-content:space-between;z-index:1}
-.crest{width:72px;height:72px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;position:relative;color:var(--gold2);font:36px var(--serif);box-shadow:0 0 25px #d9b96b24,inset 0 0 0 5px #d9b96b16}
-.crest:before,.crest:after{content:"";position:absolute;top:50%;width:28px;height:1px;background:var(--gold);opacity:.8}.crest:before{right:calc(100% + 8px)}.crest:after{left:calc(100% + 8px)}
-.cover-kicker{margin:2px 0 0;color:var(--gold2);font:italic 500 19px var(--serif);letter-spacing:.12em}.cover-title{font:600 clamp(37px,10vw,54px)/.98 var(--serif);color:#f5dfa9;text-shadow:0 2px 0 #705125,0 5px 18px #0009;margin:9px 0}.cover-title span{display:block;font-size:.52em;letter-spacing:.22em;margin:13px 0;color:#d7b873}.cover-rule{width:70%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto}.cover-names{font:600 clamp(30px,8vw,43px)/1.05 var(--serif);color:#fff0c8;text-shadow:0 2px 12px #0008}.cover-names i{display:block;font-size:.55em;color:var(--gold2);font-weight:400;margin:5px}.cover-date{font:500 16px var(--serif);letter-spacing:.12em;color:#ead6a4}.cover-place{font-size:12px;letter-spacing:.22em;color:#d9c89f;text-transform:uppercase}
-.open-btn{position:relative;z-index:4;border:1px solid #e5c77f;background:linear-gradient(135deg,#e9d19a,#b88b45);color:#1a2c21;padding:13px 27px;min-width:205px;letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:600;box-shadow:0 7px 20px #0005,inset 0 1px #fff8;cursor:pointer;transition:transform .2s,filter .2s}.open-btn:active{transform:scale(.96)}.open-btn:after{content:'✦';padding-left:13px}
-#opening.launch .cover-wrap{animation:launchCard 1.45s cubic-bezier(.2,.75,.12,1) forwards}@keyframes launchCard{0%{transform:scale(1) rotateY(0) rotateX(0)}35%{transform:scale(1.06) rotateY(-9deg) rotateX(4deg)}100%{transform:scale(2.8) rotateY(68deg) rotateX(7deg);opacity:0}}
-#opening.launch{opacity:0;visibility:hidden;transition-delay:1.1s}
-.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#f8dfa0;box-shadow:0 0 12px 4px #f2d18a66;animation:rise 5s linear infinite;opacity:0}@keyframes rise{0%{transform:translateY(30vh) scale(.3);opacity:0}20%{opacity:.9}100%{transform:translateY(-75vh) scale(1.3);opacity:0}}
-/* interior: royal farman / raj patra parchment */
-main{max-width:620px;margin:auto;background:#102f27;min-height:100vh;padding:18px 13px 38px}
-.patra{position:relative;margin:0 auto 18px;padding:45px 25px 48px;max-width:590px;text-align:center;color:var(--ink);background:radial-gradient(ellipse at 50% 5%,#fff9e9,#f3e8ce 70%,#e7d5ad);box-shadow:0 12px 35px #0005;border:1px solid #b58a48;outline:1px solid #d9bd7e;outline-offset:-7px}
-.patra:before{content:"";position:absolute;inset:13px;border:1px solid #b48a4b;pointer-events:none}.patra:after{content:"❧";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font:34px var(--serif);color:#a47a3e}
-.patra .eyebrow{font:italic 500 18px var(--serif);color:#92713e;margin:0 0 15px}.patra h1{font:600 clamp(46px,13vw,70px)/.92 var(--serif);color:#24503f;margin:8px 0 16px}.patra h1 span{display:block;font-size:.5em;font-style:italic;color:#a77b3c;margin:10px}.patra .date{font:600 22px var(--serif);color:#73542e;margin:18px 0 3px}.patra .city{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#80653d}.ornament{font:28px var(--serif);color:#ae8647;margin:15px auto}.patra .blessing{font:italic 20px/1.45 var(--serif);max-width:34ch;margin:20px auto 0;color:#604b31}
-.section{position:relative;margin:20px auto;padding:39px 22px 42px;max-width:590px;text-align:center;color:var(--ink);background:linear-gradient(135deg,#f9f2e1,#e9d9b8);border:1px solid #b88f51;box-shadow:0 10px 28px #0003}.section:before{content:"";position:absolute;inset:8px;border:1px solid #c4a46c;pointer-events:none}.section h2{font:600 35px/1.1 var(--serif);color:#24503f;margin:0 0 25px}.section .sub{font:italic 17px var(--serif);color:#87693c;margin:-16px 0 24px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:430px;margin:auto}.countdown div{padding:13px 3px 10px;border:1px solid #c1a36c;background:#fff9ebaa}.countdown b{display:block;font:600 32px/1 var(--serif);color:#24503f;font-variant-numeric:tabular-nums}.countdown small{font-size:12px;color:#87693c;letter-spacing:.06em}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 13px;margin:0 -18px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.event{flex:0 0 84%;scroll-snap-align:center;padding:24px 18px 22px;background:#fff9eb;border:1px solid #c5a36b;outline:1px solid #d9c18e;outline-offset:-6px}.event .symbol{font:27px var(--serif);color:#b18a4b}.event h3{font:600 31px var(--serif);color:#24503f;margin:2px 0}.event p{margin:3px 0;color:#5d4a32;font-size:15px}.event .event-date{font:italic 17px var(--serif);color:#95703b}.event .dress{margin-top:12px;font-style:italic;color:#8a704b}.directions{display:inline-block;margin-top:15px;padding:9px 18px;text-decoration:none;background:#164536;color:#f7edda;border:1px solid #b58c4e;font-size:13px;letter-spacing:.04em}.dots{display:flex;justify-content:center;gap:7px;margin-top:7px}.dots i{width:7px;height:7px;border-radius:50%;background:#c7b18b}.dots i.on{width:23px;border-radius:5px;background:#9b743a}
-footer{max-width:590px;margin:20px auto 0;padding:32px 20px;text-align:center;color:#e7d4a5;font:italic 19px var(--serif);border:1px solid #b38b4e;background:#0b2a23}footer b{display:block;color:#fff0c8;font:600 26px var(--serif);margin-top:6px}
-@media(min-width:700px){main{padding:28px 20px}.patra{padding:58px 45px 60px}.section{padding:45px 35px}.event{flex-basis:70%}}
-@media(max-height:650px){.cover-wrap{height:88svh;min-height:0}.cover-content{inset:35px 25px}.crest{width:55px;height:55px}.cover-title{font-size:38px}.cover-names{font-size:31px}.cover-rule{margin:8px auto}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#260d17">
+  <meta name="description" content="Royal Wedding — elegant digital wedding invitations.">
+  <title>Royal Wedding | Every Wedding Deserves a Royal Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .template-card{cursor:pointer}
+    .template-card:focus-visible{outline:3px solid #b88d55;outline-offset:5px}
+  </style>
+</head>
 <body>
-<div id="opening" aria-label="Royal wedding invitation cover"><div class="stage-glow"></div>
- <div class="cover-wrap"><div class="cover-shadow"></div><div class="cover">
-  <span class="corner tl">❦</span><span class="corner tr">❦</span><span class="corner bl">❦</span><span class="corner br">❦</span>
-  <div class="cover-content"><div class="crest">♛</div><div><p class="cover-kicker">A Royal Celebration</p><div class="cover-title">Wedding<span>INVITATION</span></div><div class="cover-rule"></div><div class="cover-names">Aarav<i>&amp;</i>Ananya</div></div><div><div class="cover-date">20 · FEBRUARY · 2027</div><div class="cover-rule"></div><div class="cover-place">JAIPUR · RAJASTHAN</div></div>
-  <button class="open-btn" id="openCard">Open the royal invite</button></div></div></div>
- <span class="particle" style="left:12%;top:70%;animation-delay:-1s"></span><span class="particle" style="left:28%;top:80%;animation-delay:-3s"></span><span class="particle" style="left:73%;top:66%;animation-delay:-2s"></span><span class="particle" style="left:88%;top:83%;animation-delay:-4s"></span>
-</div>
-<main>
- <section class="patra"><p class="eyebrow">Together with their families</p><div class="ornament">❧ ✦ ❧</div><h1>Aarav<span>&amp;</span>Ananya</h1><div class="ornament">— ✧ —</div><p class="date">20 February 2027 · 7:00 PM</p><p class="city">Jaipur, Rajasthan</p><p class="blessing">“May your blessings make our new beginning complete.”</p></section>
- <section class="section"><h2>The auspicious day approaches</h2><p class="sub">Every moment brings us closer to the celebration</p><div class="countdown" id="countdown"><div><b id="d">—</b><small>Days</small></div><div><b id="h">—</b><small>Hours</small></div><div><b id="m">—</b><small>Minutes</small></div><div><b id="s">—</b><small>Seconds</small></div></div></section>
- <section class="section"><h2>Wedding festivities</h2><p class="sub">We request the pleasure of your company</p><div class="rail" id="rail"></div><div class="dots" id="dots" aria-hidden="true"></div></section>
- <footer>With love and blessings from<b>The Sharma &amp; Verma Families</b></footer>
-</main>
-<script>
-const W={date:'2027-02-20T19:00:00+05:30',events:[
-{name:'Haldi',date:'Thursday, 18 February 2027',time:'11:00 AM',venue:'Rambagh Lawns, Jaipur',dress:'Yellow or pastel traditional attire',symbol:'☼'},
-{name:'Sangeet',date:'Friday, 19 February 2027',time:'7:30 PM',venue:'The Grand Palace Ballroom, Jaipur',dress:'Festive Indo-western attire',symbol:'♫'},
-{name:'Wedding',date:'Saturday, 20 February 2027',time:'7:00 PM',venue:'Moti Mahal Gardens, Jaipur',dress:'Rich traditional attire · jewel tones',symbol:'✧'}]};
-const $=id=>document.getElementById(id);
-$('openCard').addEventListener('click',()=>{$('opening').classList.add('launch');setTimeout(()=>{$('opening').style.display='none';window.scrollTo({top:0,behavior:'instant'});},1750)});
-$('rail').innerHTML=W.events.map(e=>`<article class="event"><div class="symbol">${e.symbol}</div><h3>${e.name}</h3><p class="event-date">${e.date}</p><p>${e.time}</p><p>${e.venue}</p><p class="dress">Dress code: ${e.dress}</p><a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue)}">View directions ↗</a></article>`).join('');
-$('dots').innerHTML=W.events.map(()=>'<i></i>').join('');const rail=$('rail'),dots=[...$('dots').children];function sync(){let best=0,dist=Infinity;[...rail.children].forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-innerWidth/2);if(d<dist){dist=d;best=i}});dots.forEach((dot,i)=>dot.classList.toggle('on',i===best))}rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
-const target=new Date(W.date).getTime();let timer;function tick(){const left=target-Date.now();if(left<=0){$('countdown').innerHTML='<p class="sub">Today is the day. We await you with joy.</p>';clearInterval(timer);return}const set=(id,n)=>$(id).textContent=String(n).padStart(2,'0');set('d',Math.floor(left/86400000));set('h',Math.floor(left/3600000)%24);set('m',Math.floor(left/60000)%60);set('s',Math.floor(left/1000)%60)}tick();timer=setInterval(tick,1000);
-</script></body></html>
+  <div class="announcement" data-i18n="announcement">A beautiful beginning deserves a beautiful invitation</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Royal Wedding home">
+      <span class="brand-mark">RW</span>
+      <span><b>ROYAL</b><small>WEDDING</small></span>
+    </a>
+    <div class="rw-language-switch" aria-label="Choose language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="hi">हिंदी</button></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" data-i18n-aria-label="menuLabel" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#designs" data-i18n="navDesigns">Designs</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a class="nav-login" href="#account" data-i18n="navLogin">Log in</a>
+      <a class="button button-small" href="#designs" data-i18n="createInvitation">Create Invitation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> <b data-i18n="heroEyebrow">YOUR STORY. YOUR CELEBRATION.</b></p>
+        <h1 data-i18n-html="heroTitle">Every wedding<br><em>deserves a royal</em><br>invitation.</h1>
+        <p class="hero-description" data-i18n="heroDescription">Turn your special day into an unforgettable experience with elegant, interactive digital wedding invitations.</p>
+        <div class="hero-actions">
+          <a class="button" href="#designs"><span data-i18n="exploreDesigns">Explore designs</span> <span>↗</span></a>
+          <a class="text-link" href="#how"><span data-i18n="discoverHow">Discover how it works</span> <span>→</span></a>
+        </div>
+        <div class="hero-note"><span class="spark">✦</span> <span data-i18n="heroNote">Made for moments that last forever</span></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative royal wedding invitation preview">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="invitation-card">
+          <div class="card-corner corner-tl">❧</div><div class="card-corner corner-tr">❧</div>
+          <div class="card-inner">
+            <div class="mini-crown">♛</div>
+            <div class="card-overline" data-i18n="cardOverline">TOGETHER WITH THEIR FAMILIES</div>
+            <div class="card-script" data-i18n="cardScript">Wedding Invitation</div>
+            <div class="card-rule"><i></i> ✦ <i></i></div>
+            <div class="card-names">Aarav <span>&</span><br>Meera</div>
+            <div class="card-date">20 · FEBRUARY · 2027</div>
+            <div class="card-bottom" data-i18n="cardBottom">JOYFULLY INVITE YOU TO CELEBRATE</div>
+          </div>
+          <div class="card-corner corner-bl">❧</div><div class="card-corner corner-br">❧</div>
+        </div>
+        <div class="floating-seal">✦<br><small data-i18n-html="yourDay">YOUR<br>DAY</small></div>
+        <div class="art-caption" data-i18n-html="artCaption">A little wonder<br>in every detail.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span data-i18n="trust1">Choose your style</span></div>
+      <div><strong>02</strong><span data-i18n="trust2">Make it yours</span></div>
+      <div><strong>03</strong><span data-i18n="trust3">Share the joy</span></div>
+    </section>
+
+    <section class="section designs-section" id="designs">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="designEyebrow">THE COLLECTION</p>
+        <h2 data-i18n-html="designTitle">Find the look that feels <em>like you.</em></h2>
+        <p data-i18n="designIntro">Thoughtfully designed invitations for every kind of celebration.</p>
+      </div>
+      <div class="template-grid">
+        <article class="template-card">
+          <div class="template-art royal-red"><span class="template-ornament">❧</span><small data-i18n="artRoyal">THE ROYAL COLLECTION</small><b data-i18n-html="artWedding">Wedding<br>Celebration</b><i>✦</i></div>
+          <div class="template-info"><div><h3>Royal Heritage</h3><p data-i18n="templateDesc1">Rich reds · Antique gold</p></div><button class="preview-btn" data-template="Royal Heritage"><span data-i18n="preview">Preview</span> ↗</button></div>
+        </article>
+        <article class="template-card">
+          <div class="template-art ivory-gold"><span class="template-ornament">✿</span><small data-i18n="artIvory">TO HAVE & TO HOLD</small><b data-i18n-html="artForever">Forever<br>Begins Here</b><i>✦</i></div>
+          <div class="template-info"><div><h3>Ivory Elegance</h3><p data-i18n="templateDesc2">Soft ivory · Champagne</p></div><button class="preview-btn" data-template="Ivory Elegance"><span data-i18n="preview">Preview</span> ↗</button></div>
+        </article>
+        <article class="template-card">
+          <div class="template-art midnight"><span class="template-ornament">✧</span><small data-i18n="artMidnight">AN EVENING OF MAGIC</small><b data-i18n-html="artSouls">Two Souls<br>One Story</b><i>✦</i></div>
+          <div class="template-info"><div><h3>Midnight Luxe</h3><p data-i18n="templateDesc3">Deep plum · Warm gold</p></div><button class="preview-btn" data-template="Midnight Luxe"><span data-i18n="preview">Preview</span> ↗</button></div>
+        </article>
+        <article class="template-card">
+          <div class="template-art floral"><span class="template-ornament">❀</span><small data-i18n="artFloral">WITH LOVE</small><b data-i18n-html="artBloom">Blooming<br>Together</b><i>✦</i></div>
+          <div class="template-info"><div><h3>Romantic Floral</h3><p data-i18n="templateDesc4">Blush · Botanical</p></div><button class="preview-btn" data-template="Romantic Floral"><span data-i18n="preview">Preview</span> ↗</button></div>
+        </article>
+        <article class="template-card">
+          <div class="template-art blue"><span class="template-ornament">✥</span><small data-i18n="artBlue">A TIMELESS UNION</small><b data-i18n-html="artBeginning">Our New<br>Beginning</b><i>✦</i></div>
+          <div class="template-info"><div><h3>Royal Blue</h3><p data-i18n="templateDesc5">Sapphire · Gold</p></div><button class="preview-btn" data-template="Royal Blue"><span data-i18n="preview">Preview</span> ↗</button></div>
+        </article>
+        <article class="template-card">
+          <div class="template-art sage"><span class="template-ornament">❧</span><small data-i18n="artGarden">THE GARDEN COLLECTION</small><b data-i18n-html="artLove">Love<br>In Bloom</b><i>✦</i></div>
+          <div class="template-info"><div><h3>Garden Romance</h3><p data-i18n="templateDesc6">Sage · Warm ivory</p></div><button class="preview-btn" data-template="Garden Romance"><span data-i18n="preview">Preview</span> ↗</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience-section" id="how">
+      <div class="experience-copy">
+        <p class="eyebrow" data-i18n="experienceEyebrow">MORE THAN AN INVITATION</p>
+        <h2 data-i18n-html="experienceTitle">Let your celebration<br><em>come to life.</em></h2>
+        <p data-i18n="experienceText">Bring every detail together in one beautiful place. From your first announcement to the final thank-you, your guests can experience the joy of your celebration.</p>
+        <ul class="feature-list">
+          <li><span>✦</span> <b data-i18n="featurePhotos">Your photos and pre-wedding film</b></li>
+          <li><span>✦</span> <b data-i18n="featureEvents">Wedding events, dates and countdown</b></li>
+          <li><span>✦</span> <b data-i18n="featureVenue">Venue details and map directions</b></li>
+          <li><span>✦</span> <b data-i18n="featurePrivacy">Shareable link with privacy controls</b></li>
+        </ul>
+      </div>
+      <div class="experience-visual">
+        <div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen">
+          <div class="phone-kicker" data-i18n="phoneKicker">THE WEDDING OF</div><div class="phone-names">Aarav <i>&</i> Meera</div>
+          <div class="phone-flower">✿</div><div class="phone-date">20 FEBRUARY 2027</div>
+          <div class="phone-countdown"><b>063</b><span data-i18n="daysToGo">DAYS TO GO</span></div>
+          <div class="phone-event"><span data-i18n="celebration">THE CELEBRATION</span><br><small data-i18n="sampleTime">Saturday · 7:00 PM</small></div>
+        </div></div>
+        <div class="visual-note" data-i18n-html="visualNote">A beautiful experience,<br>on every screen.</div>
+      </div>
+    </section>
+
+    <section class="steps-section">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="stepsEyebrow">SIMPLE AS IT SHOULD BE</p>
+        <h2 data-i18n-html="stepsTitle">Your invitation, in <em>three steps.</em></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><span>01</span><div class="step-icon">◇</div><h3 data-i18n="step1Title">Choose a design</h3><p data-i18n="step1Text">Pick the invitation style that matches your celebration.</p></div>
+        <div class="step"><span>02</span><div class="step-icon">✎</div><h3 data-i18n="step2Title">Add your details</h3><p data-i18n="step2Text">Personalise names, photos, events, venue and more.</p></div>
+        <div class="step"><span>03</span><div class="step-icon">↗</div><h3 data-i18n="step3Title">Share the happiness</h3><p data-i18n="step3Text">Publish your invitation and share its link with guests.</p></div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+      <div class="pricing-card">
+        <div><p class="eyebrow" data-i18n="priceEyebrow">A LITTLE SOMETHING SPECIAL</p><h2 data-i18n-html="priceTitle">One invitation.<br><em>Countless memories.</em></h2><p class="pricing-copy" data-i18n="priceText">A one-time payment for your digital wedding invitation.</p></div>
+        <div class="price"><span class="old-price">₹199</span><strong>₹99</strong><small data-i18n="launchOffer">Launch offer · First 100 customers</small><span class="price-note" data-i18n="noSubscription">No recurring subscription</span></div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="account">
+      <p class="eyebrow" data-i18n="ctaEyebrow">YOUR STORY STARTS HERE</p>
+      <h2 data-i18n-html="ctaTitle">Make the invitation<br><em>as special as the day.</em></h2>
+      <a class="button" href="#designs"><span data-i18n="exploreCollection">Explore the collection</span> <span>↗</span></a>
+      <p class="cta-small" data-i18n="ctaSmall">A royal welcome to your forever.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">RW</span><span><b>ROYAL</b><small>WEDDING</small></span></a><p data-i18n="tagline">Every Wedding Deserves a Royal Invitation.</p><small>© <span id="year"></span> <span data-i18n="copyright">Royal Wedding. All rights reserved.</span></small></footer>
+
+  <div class="modal" id="previewModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close preview">×</button>
+      <p class="eyebrow" data-i18n="previewEyebrow">DESIGN PREVIEW</p><h2 id="modalTitle">Template</h2>
+      <p data-i18n="previewText">This design will be available to personalise in your invitation creator.</p>
+      <button class="button" id="modalContinue" data-i18n="continueDesign">Continue with this design</button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="language.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

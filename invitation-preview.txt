@@ -104,9 +104,9 @@ function startInvitation(){
  button.dataset.started='1';button.disabled=true;
  const ctx=getAudio();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
  sound('couple');
- button.querySelector('span').textContent=lang==='hi'?'खोल रहे हैं…':'OPENING…';
- showPage(1);
- window.setTimeout(()=>sound('page'),950);
+ $('mechanicalEnvelopeStage')?.classList.add('mechanism-active');
+ button.querySelector('span').textContent=lang==='hi'?'शाही लिफाफा खुल रहा है…':'UNLOCKING THE ROYAL ENVELOPE…';
+ window.setTimeout(()=>{sound('page');showPage(1);},2450);
 }
 function applyLanguage(){
  lang=window.RWLanguage?.get?.()||localStorage.getItem(LANG_KEY)||lang;
