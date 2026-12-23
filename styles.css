@@ -8,3 +8,24 @@
 .rw-language-switch button{border:0;background:transparent;color:#725c5d;border-radius:999px;padding:7px 10px;font:600 9px var(--sans);cursor:pointer;letter-spacing:.04em}
 .rw-language-switch button.active{background:linear-gradient(135deg,#4a2030,#260d17);color:#f7e8cf;box-shadow:0 3px 8px #260d1733}
 @media(max-width:620px){.site-header{gap:8px}.rw-language-switch{margin-left:auto}.rw-language-switch button{padding:7px 8px}.menu-toggle{padding:4px 2px}}
+
+
+/* Unified Royal Wedding luxury palette: emerald, antique gold and warm ivory. */
+:root{--wine:#073b30;--wine2:#0b493a;--gold:#c9a45c;--gold2:#ead39a;--cream:#f6f0e3;--ink:#17362e;--muted:#718078;--line:rgba(201,164,92,.28)}
+body{background:#f6f0e3;color:#17362e}
+.announcement{background:#052a22;color:#ead39a}
+.site-header{background:#073b30;border-bottom:1px solid #c9a45c66}
+.brand,.menu-toggle{color:#f6f0e3}.brand-mark{color:#ead39a;border-color:#c9a45c}.brand small{color:#ead39a}
+nav a,.text-link{color:#e8e0ce}nav a:hover,.text-link:hover{color:#e7c879}
+.nav-login{color:#12352c}
+.hero{background:radial-gradient(ellipse at 77% 48%,#155b48 0%,#0b493a 40%,#052a22 100%);color:#fff8e9}
+.hero .eyebrow{color:#ead39a}.hero-description{color:#d7e0d8}.hero h1 em,.section-heading h2 em,.experience-copy h2 em,.pricing-card h2 em,.final-cta h2 em{color:#e0bd70}
+.invitation-card{background:linear-gradient(145deg,#0b493a,#052a22);color:#f6f0e3;border:1px solid #c9a45c}
+.card-inner{border-color:#c9a45c}.mini-crown,.card-script,.card-rule,.card-corner{color:#ead39a}.card-names{color:#fff4d8}.card-names span{color:#ead39a}
+.trust-strip{background:#fbf7ed}.experience-section{background:#e8eee7}.pricing-card{background:#073b30;color:#fff4df}.final-cta{background:#073b30;color:#fff4df}
+footer,.site-footer{background:#052a22;color:#eadfc6}
+@media(max-width:620px){nav{background:#073b30}nav a{color:#f6f0e3}}
+
+/* Homepage design samples also follow the single approved emerald palette. */
+.template-art.royal-red,.template-art.ivory-gold,.template-art.midnight,.template-art.floral,.template-art.blue,.template-art.sage{background:radial-gradient(circle at 50% 35%,#17634b,#0b493a 62%,#052a22)!important;color:#f4e4bc!important;border-color:#c9a45c!important}
+.template-card{background:#0b493a;border:1px solid #c9a45c66}.template-info h3{color:#f7f0df}.template-info p{color:#d1d8ce}.preview-btn{color:#ead39a}

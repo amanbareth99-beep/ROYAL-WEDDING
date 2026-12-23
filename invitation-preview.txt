@@ -51,36 +51,34 @@ function render(){
  const map=safeMapUrl(draft.mapLink||"");const link=$("mapLink");if(map){link.href=map;link.hidden=false;}else link.hidden=true;
  const contact=[draft.contactName,draft.contactPhone].filter(Boolean).join(" · ");$("contactCard").hidden=!contact;setText("contactText",contact);
  const stay=[draft.stayInfo,draft.parkingInfo].filter(Boolean);$("stayCard").hidden=!stay.length;setText("stayText",stay.join("\n"));
- const template=(draft.template||"").toLowerCase();const scene=$("experience");scene.classList.remove("theme-midnight","theme-blue","theme-floral","theme-garden");if(template.includes("midnight"))scene.classList.add("theme-midnight");else if(template.includes("blue"))scene.classList.add("theme-blue");else if(template.includes("floral"))scene.classList.add("theme-floral");else if(template.includes("garden"))scene.classList.add("theme-garden");
+
 }
 function buildRoyalScrollPages(){
  document.querySelectorAll('.page[data-page]:not([data-page="0"])').forEach(section=>{
   if(section.dataset.scrollBuilt==="1")return;
-  const content=document.createElement('div');content.className='scroll-page-content';
+  const content=document.createElement("div");content.className="scroll-page-content";
   while(section.firstChild)content.appendChild(section.firstChild);
-  const top=document.createElement('span');top.className='page-scroll-roller page-scroll-roller-top';top.setAttribute('aria-hidden','true');
-  const bottom=document.createElement('span');bottom.className='page-scroll-roller page-scroll-roller-bottom';bottom.setAttribute('aria-hidden','true');
-  section.append(content,top,bottom);section.dataset.scrollBuilt='1';
+  const top=document.createElement("span");top.className="page-scroll-roller page-scroll-roller-top";top.setAttribute("aria-hidden","true");
+  const bottom=document.createElement("span");bottom.className="page-scroll-roller page-scroll-roller-bottom";bottom.setAttribute("aria-hidden","true");
+  section.append(content,top,bottom);section.dataset.scrollBuilt="1";
  });
 }
 function showPage(next){
  page=Math.max(0,Math.min(total-1,next));
- $('experience').classList.toggle('is-cover',page===0);
- document.querySelectorAll('.page[data-page]').forEach(section=>{
-  const active=Number(section.dataset.page)===page;
-  section.hidden=!active;section.classList.toggle('active',active);
-  section.classList.remove('scroll-open');
-  if(active&&page>0){requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add('scroll-open')));}
+ document.querySelectorAll(".page[data-page]").forEach(section=>{
+  const active=Number(section.dataset.page)===page;section.hidden=!active;section.classList.toggle("active",active);section.classList.remove("scroll-open");
+  if(active&&page>0){requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add("scroll-open")));}
  });
- $('stepCount').textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
- $('progressFill').style.width=((page+1)/total*100)+'%';
- $('navigation').hidden=page===0;
- $('backButton').disabled=page===1;
- $('backButton').style.visibility=page===1?'hidden':'visible';
- $('nextLabel').textContent=page===total-1?(lang==='hi'?'समाप्त':'FINISH ✦'):(lang==='hi'?'अगला पेज':'NEXT PAGE');
- $('nextButton').querySelector('b').textContent=page===total-1?'✦':'→';
- $('pageFootnote').hidden=page===0;
- if(page>0){window.scrollTo({top:0,behavior:'smooth'});}
+ document.body.classList.toggle("card-cover-active",page===0);
+ $("stepCount").textContent=String(page+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
+ $("progressFill").style.width=((page+1)/total*100)+"%";
+ $("navigation").hidden=page===0;
+ $("backButton").disabled=page===1;
+ $("backButton").style.visibility=page===1?"hidden":"visible";
+ $("nextLabel").textContent=page===total-1?(lang==="hi"?"समाप्त":"FINISH ✦"):(lang==="hi"?"अगला पेज":"NEXT PAGE");
+ $("nextButton").querySelector("b").textContent=page===total-1?"✦":"→";
+ $("pageFootnote").hidden=page===0;
+ if(page>0){window.scrollTo({top:0,behavior:"smooth"});}
 }
 function getAudio(){
  if(audioContext)return audioContext;
@@ -103,14 +101,14 @@ function sound(kind){
  else if(kind==="finish"){tone(523,0,.5,"sine",.022);tone(659,.18,.55,"sine",.022);tone(784,.36,.65,"sine",.02);tone(1046,.55,.9,"sine",.016);}
 }
 function startInvitation(){
- const button=$('openInvitation');
- if(button.dataset.started==='1')return;
- button.dataset.started='1';button.disabled=true;
- const ctx=getAudio();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
- sound('couple');
- $('mechanicalEnvelopeStage')?.classList.add('mechanism-active');
- button.querySelector('span').textContent=lang==='hi'?'शाही लिफाफा खुल रहा है…':'UNLOCKING THE ROYAL ENVELOPE…';
- window.setTimeout(()=>{sound('page');showPage(1);},2450);
+ const button=$("openInvitation");
+ if(button.dataset.started==="1")return;
+ button.dataset.started="1";button.disabled=true;
+ const ctx=getAudio();if(ctx&&ctx.state==="suspended")ctx.resume().catch(()=>{});
+ sound("open");
+ $("luxuryCardStage").classList.add("card-opening");
+ button.querySelector("span").textContent=lang==="hi"?"शाही कार्ड खुल रहा है…":"OPENING THE ROYAL CARD…";
+ window.setTimeout(()=>{showPage(1);sound("couple");button.disabled=false;},2350);
 }
 function applyLanguage(){
  lang=window.RWLanguage?.get?.()||localStorage.getItem(LANG_KEY)||lang;
@@ -126,8 +124,6 @@ function goBack(){if(page>1){showPage(page-1);sound("page");}else if(page===1){s
 draft=readDraft()||{};
 if(!Object.keys(draft).length){$("loadError").hidden=false;$("loadError").textContent=lang==="hi"?"सेव किया हुआ ड्राफ्ट नहीं मिला। कृपया वापस जाकर जानकारी सेव करें।":"No saved draft was found. Please return to the creator and save your details.";}
 else{try{render();}catch(error){console.error(error);$("loadError").hidden=false;$("loadError").textContent=lang==="hi"?"निमंत्रण की जानकारी दिखाने में समस्या आई।":"There was a problem displaying your invitation details.";}}
-const particleHost=$("cinemaParticles");
-if(particleHost){for(let i=0;i<34;i++){const particle=document.createElement("i");particle.className="cinema-particle";particle.style.left=((i*37)%100)+"%";particle.style.setProperty("--duration",(4.2+(i%7)*.55)+"s");particle.style.setProperty("--delay",(-((i%9)*.62))+"s");particle.style.setProperty("--drift",(((i%5)-2)*16)+"px");particleHost.append(particle);}}
 $("openInvitation").addEventListener("click",startInvitation);
 $("nextButton").addEventListener("click",goNext);
 $("backButton").addEventListener("click",goBack);
