@@ -53,33 +53,36 @@ function render(){
  const stay=[draft.stayInfo,draft.parkingInfo].filter(Boolean);$("stayCard").hidden=!stay.length;setText("stayText",stay.join("\n"));
 
 }
+let scrollView=null;
 function buildRoyalScrollPages(){
- document.querySelectorAll('.page[data-page]:not([data-page="0"])').forEach(section=>{
-  if(section.dataset.scrollBuilt==="1")return;
-  const content=document.createElement("div");content.className="scroll-page-content";
-  while(section.firstChild)content.appendChild(section.firstChild);
-  const top=document.createElement("span");top.className="page-scroll-roller page-scroll-roller-top";top.setAttribute("aria-hidden","true");
-  const bottom=document.createElement("span");bottom.className="page-scroll-roller page-scroll-roller-bottom";bottom.setAttribute("aria-hidden","true");
-  section.append(content,top,bottom);section.dataset.scrollBuilt="1";
- });
+ const sections=[...document.querySelectorAll('.page[data-page]:not([data-page="0"])')];
+ scrollView=document.createElement("div");scrollView.className="royal-scroll-view";scrollView.hidden=true;
+ const top=document.createElement("span"),bottom=document.createElement("span");
+ top.className="royal-fixed-roller top";bottom.className="royal-fixed-roller bottom";
+ top.setAttribute("aria-hidden","true");bottom.setAttribute("aria-hidden","true");
+ const content=document.createElement("div");content.className="royal-scroll-content";content.tabIndex=0;
+ sections.forEach(section=>{section.hidden=false;section.classList.remove("active");content.append(section);});
+ scrollView.append(top,content,bottom);$("experience").append(scrollView);
 }
-function showPage(next){
- page=Math.max(0,Math.min(total-1,next));
- document.querySelectorAll(".page[data-page]").forEach(section=>{
-  const active=Number(section.dataset.page)===page;section.hidden=!active;section.classList.toggle("active",active);section.classList.remove("scroll-open");
-  if(active&&page>0){requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add("scroll-open")));}
- });
- document.body.classList.toggle("card-cover-active",page===0);
- $("stepCount").textContent=String(page+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
- $("progressFill").style.width=((page+1)/total*100)+"%";
- $("navigation").hidden=page===0;
- $("backButton").disabled=page===1;
- $("backButton").style.visibility=page===1?"hidden":"visible";
- $("nextLabel").textContent=page===total-1?(lang==="hi"?"समाप्त":"FINISH ✦"):(lang==="hi"?"अगला पेज":"NEXT PAGE");
- $("nextButton").querySelector("b").textContent=page===total-1?"✦":"→";
- $("pageFootnote").hidden=page===0;
- if(page>0){window.scrollTo({top:0,behavior:"smooth"});}
+function showPage(next, push=false){
+ const wasOpen=page>0;page=next>0?1:0;
+ const open=page===1;
+ const cover=document.querySelector('.page-cover');
+ cover.hidden=open;cover.classList.toggle("active",!open);
+ document.body.classList.toggle("card-cover-active",!open);
+ document.body.classList.toggle("invitation-open",open);
+ scrollView.hidden=!open;scrollView.classList.remove("unrolled");
+ if(open){
+  if(push&&!wasOpen)history.pushState({royalInvitationOpen:true},"","#invitation");
+  scrollView.querySelector(".royal-scroll-content").scrollTop=0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>scrollView.classList.add("unrolled")));
+ }else{
+  $("luxuryCardStage").classList.remove("card-opening");
+  const button=$("openInvitation");button.disabled=false;delete button.dataset.started;
+  button.querySelector("span").textContent=lang==="hi"?"निमंत्रण खोलें":"OPEN INVITATION";
+ }
 }
+window.addEventListener("popstate",()=>showPage(location.hash==="#invitation"?1:0));
 function getAudio(){
  if(audioContext)return audioContext;
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
@@ -108,7 +111,7 @@ function startInvitation(){
  sound("open");
  $("luxuryCardStage").classList.add("card-opening");
  button.querySelector("span").textContent=lang==="hi"?"शाही कार्ड खुल रहा है…":"OPENING THE ROYAL CARD…";
- window.setTimeout(()=>{showPage(1);sound("couple");button.disabled=false;},2350);
+ window.setTimeout(()=>{showPage(1,true);sound("couple");button.disabled=false;},2350);
 }
 function applyLanguage(){
  lang=window.RWLanguage?.get?.()||localStorage.getItem(LANG_KEY)||lang;
@@ -129,5 +132,5 @@ $("nextButton").addEventListener("click",goNext);
 $("backButton").addEventListener("click",goBack);
 $("editDetails").addEventListener("click",()=>location.href="invitation-creator.html"+(draft.template?"?template="+encodeURIComponent(draft.template):""));
 window.addEventListener("rw-language-change",applyLanguage);
-buildRoyalScrollPages();applyLanguage();showPage(0);
+buildRoyalScrollPages();applyLanguage();showPage(location.hash==="#invitation"?1:0);
 })();

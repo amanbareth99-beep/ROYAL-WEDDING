@@ -126,3 +126,42 @@ body.card-cover-active .page-cover{position:absolute;inset:0;width:100%;height:1
 .card-couple-names span{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-style:italic;font-weight:500;text-transform:none;overflow-wrap:anywhere}
 .card-emblem{margin-bottom:12px}
 .luxury-card-stage.card-opening .card-cover-face{transform:scale(.94);filter:brightness(1.2);opacity:0}
+
+/* One continuous Raj Patra: fixed rollers, independent centre scroll. */
+body.invitation-open{overflow:hidden;height:100dvh}
+body.invitation-open .topline,body.invitation-open .progress-track,
+body.invitation-open .navigation,body.invitation-open .page-footnote,
+body.invitation-open .edit-link,body.invitation-open .load-error{display:none!important}
+body.invitation-open .experience{position:fixed;top:62px;bottom:0;left:0;right:0;
+ width:min(900px,calc(100% - 16px));height:auto;min-height:0;margin:0 auto;
+ padding:8px 0 max(8px,env(safe-area-inset-bottom));display:flex;overflow:hidden}
+.royal-scroll-view[hidden]{display:none!important}
+.royal-scroll-view{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;
+ background:radial-gradient(ellipse at 50% 15%,#15513f,#073b30 60%,#052a22);
+ border-left:1px solid #c9a45c88;border-right:1px solid #c9a45c88;
+ box-shadow:inset 5px 0 12px #001b1488,inset -5px 0 12px #001b1488;overflow:hidden}
+.royal-fixed-roller{position:relative;z-index:3;flex:0 0 23px;margin:0 3px;
+ border-radius:12px;border:1px solid #f0d99e;
+ background:linear-gradient(180deg,#fff0bf,#c9a45c 22%,#785a2c 43%,#e9ce8c 64%,#a17b3f 83%,#f1d99d);
+ box-shadow:0 3px 9px #00150f99,inset 0 1px 2px #fff9;pointer-events:none}
+.royal-fixed-roller:before,.royal-fixed-roller:after{content:"❧";position:absolute;top:-4px;color:#fff0c5;font-size:23px;text-shadow:0 2px 4px #62431f}
+.royal-fixed-roller:before{left:10px}.royal-fixed-roller:after{right:10px;transform:scaleX(-1)}
+.royal-scroll-content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#c9a45c #073b30;opacity:0;transition:opacity .65s .45s}
+.royal-scroll-view.unrolled .royal-scroll-content{opacity:1}
+.royal-scroll-view .page:not(.page-cover){display:flex;min-height:0;flex:none;justify-content:center;
+ padding:clamp(32px,6vh,70px) clamp(12px,3vw,32px);margin:0;border:0;border-radius:0;
+ background:transparent;box-shadow:none;animation:none}
+.royal-scroll-view .page:not(.page-cover):before{display:none}
+.royal-scroll-view .page+.page{border-top:1px solid #c9a45c44}
+.royal-scroll-view .page-heading h1,.royal-scroll-view .person-panel h2,
+.royal-scroll-view .family-panel h2,.royal-scroll-view .message-frame h1,
+.royal-scroll-view .venue-card h2{animation:none}
+@media(max-width:620px){body.invitation-open .experience{top:58px}.royal-fixed-roller{flex-basis:19px}.royal-fixed-roller:before,.royal-fixed-roller:after{font-size:19px;top:-3px}}
+@media(prefers-reduced-motion:reduce){.royal-scroll-content{opacity:1;transition:none}}
+
+.royal-scroll-view.unrolled .royal-fixed-roller.top{animation:rollUp 1.65s cubic-bezier(.18,.72,.18,1) both}
+.royal-scroll-view.unrolled .royal-fixed-roller.bottom{animation:rollDown 1.65s cubic-bezier(.18,.72,.18,1) both}
+@keyframes rollUp{from{transform:translateY(calc((100dvh - 110px)/2))}to{transform:translateY(0)}}
+@keyframes rollDown{from{transform:translateY(calc((100dvh - 110px)/-2))}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.royal-scroll-view.unrolled .royal-fixed-roller{animation:none}}
